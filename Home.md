@@ -1,1 +1,33 @@
-Welcome to the scarf wiki!
+# Scarf
+
+A native macOS companion app for the [Hermes AI agent](https://github.com/hermes-ai/hermes-agent). Full visibility into what Hermes is doing, when, and what it creates — across one local install or many remote ones.
+
+**Latest release:** [v2.0.1](https://github.com/awizemann/scarf/releases/tag/v2.0.1)
+**Targets Hermes:** v0.9.0 (v2026.4.13)
+
+## Quick links
+
+- [Installation](Installation) — download, first launch, system requirements
+- [First Run](First-Run) — what Scarf expects in `~/.hermes/`
+- [Architecture Overview](Architecture-Overview) — MVVM-F, services, transport
+- [Servers & Remote](Servers-and-Remote) — adding remote Hermes hosts over SSH
+- [Release Notes Index](Release-Notes-Index) — every version's notes
+- [Wiki Maintenance](Wiki-Maintenance) — how this wiki is edited and kept in sync
+
+## What Scarf does
+
+Scarf mirrors Hermes's surface area through a sidebar-based UI grouped into four sections:
+
+- **Monitor** — Dashboard, Insights, Sessions, Activity. See what Hermes is doing.
+- **Interact** — Chat, Memory, Skills. Talk to Hermes and shape what it knows.
+- **Configure** — Platforms, Personalities, Quick Commands, Credential Pools, Plugins, Webhooks, Profiles, Servers. Set Hermes up.
+- **Manage** — Tools, MCP Servers, Gateway, Cron, Health, Logs, Settings. Operate Hermes.
+
+Scarf 2.0 is a multi-window app — one window per Hermes server, local or remote. Remote hosts are reached over plain SSH using your existing `~/.ssh/config`, agent, ProxyJump, and ControlMaster.
+
+## Project status
+
+Open-source (MIT), 160+ stars, actively maintained. See [Roadmap](Roadmap) for what's coming.
+
+---
+_Last updated: 2026-04-20 — Scarf v2.0.1_

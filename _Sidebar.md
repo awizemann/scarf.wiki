@@ -1,0 +1,44 @@
+**Getting Started**
+- [Installation](Installation)
+- [First Run](First-Run)
+- [Updating](Updating)
+- [Uninstalling](Uninstalling)
+
+**User Guide**
+- [Dashboard](Dashboard)
+- [Insights & Activity](Insights-and-Activity)
+- [Chat](Chat)
+- [Memory & Skills](Memory-and-Skills)
+- [Projects & Profiles](Projects-and-Profiles)
+- [Platforms / Personalities / Quick Commands](Platforms-Personalities-QuickCommands)
+- [Servers & Remote](Servers-and-Remote)
+- [MCP, Plugins, Webhooks, Tools](MCP-Servers-Plugins-Webhooks-Tools)
+- [Gateway / Cron / Health / Logs](Gateway-Cron-Health-Logs)
+
+**Architecture**
+- [Overview](Architecture-Overview)
+- [Core Services](Core-Services)
+- [Data Model](Data-Model)
+- [Transport Layer](Transport-Layer)
+- [Sidebar & Navigation](Sidebar-and-Navigation)
+- [ACP Subprocess](ACP-Subprocess)
+
+**Developer Guide**
+- [Build & Run](Build-and-Run)
+- [Adding a Feature Module](Adding-a-Feature-Module)
+- [Adding a Service](Adding-a-Service)
+- [Testing](Testing)
+- [Release Process](Release-Process)
+
+**Reference**
+- [Hermes Paths](Hermes-Paths)
+- [Hermes Version Compatibility](Hermes-Version-Compatibility)
+- [Keyboard Shortcuts](Keyboard-Shortcuts)
+
+**Contributing**
+- [Contributing](Contributing)
+- [Wiki Maintenance](Wiki-Maintenance)
+
+**Release History**
+- [Release Notes Index](Release-Notes-Index)
+- [Roadmap](Roadmap)
