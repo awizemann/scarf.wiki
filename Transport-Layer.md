@@ -66,7 +66,7 @@ The SSH option set is constructed by `sshArgs(extra:)`:
 
 ```
 -o ControlMaster=auto
--o ControlPath=~/Library/Caches/scarf/ssh/%C
+-o ControlPath=/tmp/scarf-ssh-<uid>/%C
 -o ControlPersist=600          # keep alive 600s after last use
 -o ServerAliveInterval=30      # keepalive every 30s
 -o ServerAliveCountMax=3       # disconnect after 3 missed
@@ -76,7 +76,9 @@ The SSH option set is constructed by `sshArgs(extra:)`:
 -o BatchMode=yes               # ssh-agent only; never prompt
 ```
 
-`%C` hashes `(host, user, port)` — multiple Scarf windows for the same host share one socket. `closeControlMaster()` issues `ssh -O exit` for clean shutdown.
+`%C` hashes `(local user, host, port, remote user)` — multiple Scarf windows for the same host share one socket. `closeControlMaster()` issues `ssh -O exit` for clean shutdown.
+
+The socket dir lives under `/tmp` (not `~/Library/Caches/`) because macOS' Unix domain socket path limit (`sun_path` in `<sys/un.h>`) is 104 bytes including NUL, and the Caches path plus `%C`'s 64-char hash exceeds that for users with longer `$HOME` strings (issue [#19](https://github.com/awizemann/scarf/issues/19), fixed in v2.0.2). The per-uid suffix isolates sockets between local users in the shared `/tmp`, and `ensureControlDir` enforces 0700 perms via POSIX `mkdir(0700)` plus an `lstat` ownership check (refuses to use a pre-existing dir owned by someone else). Stale sockets older than 30 minutes are swept on app launch via `SSHTransport.sweepStaleControlSockets` so crashed-master orphans don't accumulate until reboot.
 
 ### Path handling
 
@@ -121,4 +123,4 @@ sqlite3 '/tmp/scarf-snapshot-XYZ.db' "PRAGMA journal_mode=DELETE;"
 See [Servers & Remote](Servers-and-Remote) for setup and troubleshooting.
 
 ---
-_Last updated: 2026-04-20 — Scarf v2.0.1_
+_Last updated: 2026-04-20 — Scarf v2.0.2_

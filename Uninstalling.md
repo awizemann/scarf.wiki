@@ -14,11 +14,12 @@ That's the minimum. Scarf is gone.
 If you want a complete uninstall, also remove:
 
 ```bash
-rm -rf ~/Library/Caches/scarf            # remote SQLite snapshots, ssh ControlMaster sockets
+rm -rf ~/Library/Caches/scarf            # remote SQLite snapshots
+rm -rf /tmp/scarf-ssh-$(id -u)           # ssh ControlMaster sockets (auto-cleared on reboot)
 rm -f  ~/Library/Preferences/com.scarf.app.plist   # app preferences + server registry
 ```
 
-The cache holds atomic SQLite snapshots pulled from remote Hermes hosts and SSH ControlMaster sockets — both are safe to delete; Scarf rebuilds them on demand.
+The Caches dir holds atomic SQLite snapshots pulled from remote Hermes hosts. The `/tmp` dir holds SSH ControlMaster sockets — both are safe to delete; Scarf rebuilds them on demand. (As of v2.0.2 the ssh sockets live under `/tmp` rather than Caches, to stay within the 104-byte macOS Unix domain socket path limit. Older versions kept them at `~/Library/Caches/scarf/ssh/`.)
 
 ## What Scarf does NOT touch
 
@@ -35,4 +36,4 @@ To uninstall Hermes itself, follow the Hermes documentation — that's a separat
 Just for completeness: the GitHub wiki at <https://github.com/awizemann/scarf/wiki> is a separate git repo from the main one. Uninstalling the app has no effect on the wiki.
 
 ---
-_Last updated: 2026-04-20 — Scarf v2.0.1_
+_Last updated: 2026-04-20 — Scarf v2.0.2_
