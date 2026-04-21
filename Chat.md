@@ -14,6 +14,7 @@ Streams tokens, thoughts, and tool calls live via the [ACP subprocess](ACP-Subpr
 - **Tool calls** as inline cards with the function name, argument summary, and (when complete) the result.
 - **Permission requests** as modal sheets — Hermes asks before executing risky tools; you choose Allow / Deny.
 - **`/compress`** — when Hermes advertises the command via `availableCommands`, a one-click focus sheet appears in the toolbar.
+- **Slash-command menu** _(new in 2.1)_ — type `/` and a floating menu appears above the input with every command Hermes has advertised via ACP's `available_commands_update` plus any user-defined `quick_commands:` from `~/.hermes/config.yaml`. ↑/↓ to navigate, Tab or Enter to complete, Esc to dismiss. Commands with argument hints (e.g. `/compress <topic>`) insert a trailing space so you can start typing the argument immediately.
 
 **Session lifecycle:**
 
@@ -52,4 +53,4 @@ Each window is bound to one server, so chat in window A talks to local Hermes wh
 - [Settings — Voice tab](Gateway-Cron-Health-Logs) for TTS/STT configuration (Settings is documented there).
 
 ---
-_Last updated: 2026-04-20 — Scarf v2.0.1_
+_Last updated: 2026-04-21 — Scarf v2.1.0_

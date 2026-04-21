@@ -2,8 +2,9 @@
 
 A native macOS companion app for the [Hermes AI agent](https://github.com/hermes-ai/hermes-agent). Full visibility into what Hermes is doing, when, and what it creates — across one local install or many remote ones.
 
-**Latest release:** [v2.0.2](https://github.com/awizemann/scarf/releases/tag/v2.0.2)
+**Latest release:** [v2.1.0](https://github.com/awizemann/scarf/releases/tag/v2.1.0)
 **Targets Hermes:** v0.9.0 (v2026.4.13)
+**Available in:** English, Simplified Chinese (zh-Hans), German (de), French (fr), Spanish (es), Japanese (ja), Brazilian Portuguese (pt-BR). See [Localization](Localization).
 
 ## Quick links
 
@@ -11,6 +12,7 @@ A native macOS companion app for the [Hermes AI agent](https://github.com/hermes
 - [First Run](First-Run) — what Scarf expects in `~/.hermes/`
 - [Architecture Overview](Architecture-Overview) — MVVM-F, services, transport
 - [Servers & Remote](Servers-and-Remote) — adding remote Hermes hosts over SSH
+- [Localization](Localization) — supported languages + how to contribute a new one
 - [Release Notes Index](Release-Notes-Index) — every version's notes
 - [Wiki Maintenance](Wiki-Maintenance) — how this wiki is edited and kept in sync
 
@@ -30,4 +32,4 @@ Scarf 2.0 is a multi-window app — one window per Hermes server, local or remot
 Open-source (MIT), 160+ stars, actively maintained. See [Roadmap](Roadmap) for what's coming.
 
 ---
-_Last updated: 2026-04-20 — Scarf v2.0.2_
+_Last updated: 2026-04-21 — Scarf v2.1.0_
