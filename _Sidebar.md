@@ -10,6 +10,7 @@
 - [Chat](Chat)
 - [Memory & Skills](Memory-and-Skills)
 - [Projects & Profiles](Projects-and-Profiles)
+- [Project Templates](Project-Templates)
 - [Platforms / Personalities / Quick Commands](Platforms-Personalities-QuickCommands)
 - [Servers & Remote](Servers-and-Remote)
 - [MCP, Plugins, Webhooks, Tools](MCP-Servers-Plugins-Webhooks-Tools)
