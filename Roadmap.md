@@ -18,6 +18,7 @@ These are the unblocked candidates for 2.1 / 2.2:
 
 ## Medium-term
 
+- **[ScarfGo](ScarfGo) — iPhone companion.** On-the-go remote agent management. Pre-TestFlight dogfood as of 2026-04-24 — see the dedicated page for full roadmap (M7 stabilization → M8 UX density → M9 multi-server + push + project-chat → M10 TestFlight) and [Known Issues](ScarfGo#known-issues).
 - **Custom commands palette.** A ⌘K-style palette for quick actions across all sidebar sections.
 - **Better Insights.** Rolling heatmaps, drill-downs from any chart, exportable summaries.
 - **Voice mode polish.** Speaker selection, partial-results display, better handling of long-form dictation.

@@ -13,6 +13,7 @@ A native macOS companion app for the [Hermes AI agent](https://github.com/hermes
 - [Project Templates](Project-Templates) — `.scarftemplate` bundles, install / export / author
 - [Architecture Overview](Architecture-Overview) — MVVM-F, services, transport
 - [Servers & Remote](Servers-and-Remote) — adding remote Hermes hosts over SSH
+- [ScarfGo](ScarfGo) — the iPhone companion (on-the-go agent management)
 - [Localization](Localization) — supported languages + how to contribute a new one
 - [Release Notes Index](Release-Notes-Index) — every version's notes
 - [Wiki Maintenance](Wiki-Maintenance) — how this wiki is edited and kept in sync
