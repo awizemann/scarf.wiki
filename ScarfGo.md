@@ -20,9 +20,9 @@ ScarfGo is a fully native iOS app — not a web view, not a remote desktop. It s
 ScarfGo is in **public TestFlight**. Apple-provided test environment, free to join, no payment, no Apple ID needed for beta installs.
 
 1. **Get the TestFlight app** — install from the App Store if you don't have it.
-2. **Open the public TestFlight invite link** — _link will appear here once Apple's Beta Review approves the first build. Bookmark this page._
+2. **Open the public TestFlight invite link** — **<https://testflight.apple.com/join/qCrRpcTz>**. The link is live now but only accepts new beta testers once Apple's Beta Review approves the first build. If you hit a "this beta isn't accepting any new testers" splash, bookmark this page and try again in 24–48h — that's the Beta Review queue, not a permanent state.
 3. **Tap "Accept" and "Install"** — TestFlight installs ScarfGo alongside your other apps.
-4. **Open ScarfGo** — onboarding walks you through host details, generates a new SSH keypair, and gives you the public-key snippet to paste into your Hermes host's `~/.ssh/authorized_keys`.
+4. **Open ScarfGo** — onboarding walks you through host details, generates a new SSH keypair, and gives you the public-key snippet to paste into your Hermes host's `~/.ssh/authorized_keys`. Step-by-step walkthrough: [ScarfGo Onboarding](ScarfGo-Onboarding).
 
 Onboarding details:
 
@@ -42,6 +42,7 @@ Onboarding details:
 | **Cron** | List view of `~/.hermes/cron/jobs.json` with **human-readable schedules** ("Every 6 hours", "Weekdays at 09:00") and a relative next-run ("in 4 hours"). Read-only in v1 — editing comes later. |
 | **Skills** | Browse the skills tree from `~/.hermes/skills/`. Read-only. |
 | **Settings** | Read-only view of `config.yaml`. An in-app editor is planned but not in v1 — see [Platform Differences](Platform-Differences). |
+| **Slash commands** _(v2.5)_ | Read-only browser of project-scoped slash commands shipped via `<project>/.scarf/slash-commands/`. Tap a row to see the expanded prompt with a sample-argument field. Authoring is Mac-only in v1. See [Slash Commands](Slash-Commands). |
 
 ## Project-scoped chat
 

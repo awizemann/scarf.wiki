@@ -8,13 +8,16 @@ Streams tokens, thoughts, and tool calls live via the [ACP subprocess](ACP-Subpr
 
 **What it renders:**
 
-- iMessage-style bubbles, user vs. assistant.
+- Rust-tinted bubbles in the v2.5 design (UnevenRoundedRectangle for the user; bordered card with a sparkles gradient avatar for the assistant). User text in `ScarfColor.onAccent`; assistant in `ScarfColor.foregroundPrimary` over `ScarfColor.backgroundSecondary`.
 - Markdown content (links, lists, code blocks, tables).
-- **Reasoning / thinking** chunks in a collapsible block above the answer.
-- **Tool calls** as inline cards with the function name, argument summary, and (when complete) the result.
-- **Permission requests** as modal sheets — Hermes asks before executing risky tools; you choose Allow / Deny.
+- **Reasoning / thinking** chunks in a warning-tinted disclosure block ("REASONING" uppercase label) above the answer.
+- **Tool calls** as inline cards with kind-tinted borders + uppercase tracked labels (READ / EDIT / EXECUTE / FETCH / BROWSER) using `ScarfColor.success` / `info` / `warning` / `Tool.web` / `Tool.search`. Expanded JSON in a bordered `backgroundSecondary` panel.
+- **Permission requests** as modal sheets — Hermes asks before executing risky tools; you choose Allow / Deny. **Numbered keyboard shortcuts** _(v2.5+)_: 1–9 bind to the option buttons on Mac (visible "1. " / "2. " prefixes); approve / deny without reaching for the mouse. iOS shows the same numbered hints as a hierarchy cue without the keyboard binding.
+- **Per-turn stopwatch** _(v2.5+)_ — wall-clock duration of each completed assistant turn renders as a compact pill (`4.2s` / `1m 12s`) on the bubble's metadata footer (Mac) or below the bubble (iOS). Resumed sessions loaded from `state.db` show no pill — timing is captured live only.
+- **Git branch chip** _(v2.5+)_ — chat header shows the project's current git branch as a tinted chip alongside the project name (e.g. `📂 myproject · main`). One SSH `git rev-parse --abbrev-ref HEAD` per session start; nil-out gracefully on non-git dirs / missing git / SSH errors. Backed by [`GitBranchService`](Core-Services).
 - **`/compress`** — when Hermes advertises the command via `availableCommands`, a one-click focus sheet appears in the toolbar.
-- **Slash-command menu** _(new in 2.1)_ — type `/` and a floating menu appears above the input with every command Hermes has advertised via ACP's `available_commands_update` plus any user-defined `quick_commands:` from `~/.hermes/config.yaml`. ↑/↓ to navigate, Tab or Enter to complete, Esc to dismiss. Commands with argument hints (e.g. `/compress <topic>`) insert a trailing space so you can start typing the argument immediately.
+- **`/steer <prompt>`** _(v2.5+)_ — non-interruptive mid-run guidance. Surfaces in the slash menu as a special command; sending it doesn't flip the "Agent working…" indicator (the agent's still on its current turn) and shows a transient toast above the composer: "Guidance queued — applies after the next tool call."
+- **Slash-command menu** — type `/` and a floating menu appears above the input with every command Hermes has advertised via ACP's `available_commands_update`, any user-defined `quick_commands:` from `~/.hermes/config.yaml`, and any **project-scoped slash commands** _(v2.5+)_ from `<project>/.scarf/slash-commands/`. See [Slash Commands](Slash-Commands). ↑/↓ to navigate, Tab or Enter to complete, Esc to dismiss. Commands with argument hints (e.g. `/compress <topic>`) insert a trailing space so you can start typing the argument immediately.
 
 **Session lifecycle:**
 
@@ -36,9 +39,19 @@ The full `hermes chat` CLI rendered in an embedded SwiftTerm terminal:
 
 The Stop button sends `session/cancel` over the JSON-RPC channel. The model stops generating; any in-flight tool call completes. You can immediately send another prompt without restarting the session.
 
+## Mac 3-pane chat (v2.5)
+
+The Mac chat surface re-laid out as a three-pane composition:
+
+- **Left pane** — sessions sidebar (search + project filter + the 50 most recent sessions). Right-click any row for Rename / Delete (when Hermes advertises those CLIs).
+- **Middle pane** — transcript (the bubbles, reasoning, tool cards described above) + composer.
+- **Right pane** — live inspector. Surfaces git branch, project chip, model + reasoning effort, total tokens / API calls / tool calls, and the current MCP server status.
+
+iPhone keeps a single-column transcript — three panes don't translate to phone-width screens. iPad inherits the Mac layout via SwiftUI's adaptive sizing but hasn't been polished yet (deferred per [Platform Differences](Platform-Differences)).
+
 ## Multi-server chat
 
-Each window is bound to one server, so chat in window A talks to local Hermes while window B talks to a remote one. Sessions don't cross windows — they live on the server they were created on.
+Each Mac window is bound to one server, so chat in window A talks to local Hermes while window B talks to a remote one. ScarfGo uses a single-window TabView; switching servers from the Servers list rebuilds the tab root against the new context. Sessions don't cross windows / contexts — they live on the server they were created on.
 
 ## Troubleshooting
 
@@ -53,4 +66,4 @@ Each window is bound to one server, so chat in window A talks to local Hermes wh
 - [Settings — Voice tab](Gateway-Cron-Health-Logs) for TTS/STT configuration (Settings is documented there).
 
 ---
-_Last updated: 2026-04-21 — Scarf v2.1.0_
+_Last updated: 2026-04-25 — Scarf v2.5.0 (3-pane Mac redesign + v0.11 chat parity + project-scoped slash commands)_

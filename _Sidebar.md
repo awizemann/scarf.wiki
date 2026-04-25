@@ -6,12 +6,14 @@
 
 **ScarfGo (iOS)**
 - [ScarfGo](ScarfGo)
+- [ScarfGo Onboarding](ScarfGo-Onboarding)
 - [Platform Differences](Platform-Differences)
 
 **User Guide**
 - [Dashboard](Dashboard)
 - [Insights & Activity](Insights-and-Activity)
 - [Chat](Chat)
+- [Slash Commands](Slash-Commands)
 - [Memory & Skills](Memory-and-Skills)
 - [Projects & Profiles](Projects-and-Profiles)
 - [Project Templates](Project-Templates)
@@ -23,8 +25,10 @@
 **Architecture**
 - [Overview](Architecture-Overview)
 - [Core Services](Core-Services)
+- [Design System](Design-System)
 - [Data Model](Data-Model)
 - [Transport Layer](Transport-Layer)
+- [ScarfCore Package](ScarfCore-Package)
 - [Sidebar & Navigation](Sidebar-and-Navigation)
 - [ACP Subprocess](ACP-Subprocess)
 
@@ -51,3 +55,7 @@
 **Release History**
 - [Release Notes Index](Release-Notes-Index)
 - [Roadmap](Roadmap)
+
+**Legal & Support**
+- [Privacy Policy](Privacy-Policy)
+- [Support](Support)

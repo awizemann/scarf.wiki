@@ -1,6 +1,8 @@
 # Core Services
 
-The 11 services under [`scarf/scarf/scarf/Core/Services/`](https://github.com/awizemann/scarf/tree/main/scarf/scarf/Core/Services) are the data-and-side-effects layer between Hermes and the SwiftUI features. Each takes a `ServerContext` (local or SSH) so the same service code works against a local install or a remote one.
+The services in this layer are the data-and-side-effects bridge between Hermes and the SwiftUI features. Each takes a `ServerContext` (local, SSH, or Citadel) so the same service code works against a local install, a Mac SSH remote, or an iOS Citadel-driven remote.
+
+In v2.5 most service code moved out of the Mac target into the shared **ScarfCore** SwiftPM package at [`scarf/Packages/ScarfCore/`](https://github.com/awizemann/scarf/tree/main/scarf/Packages/ScarfCore), so iOS reuses it byte-for-byte. A handful of Mac-only services (Sparkle wrapper, SwiftTerm bridge) stay in `scarf/scarf/Core/Services/`.
 
 | Service | Isolation | Lines | Purpose |
 |---|---|---|---|
@@ -15,6 +17,29 @@ The 11 services under [`scarf/scarf/scarf/Core/Services/`](https://github.com/aw
 | [`NousAuthFlow`](https://github.com/awizemann/scarf/blob/main/scarf/scarf/Core/Services/NousAuthFlow.swift) | `@Observable @MainActor` | ~200 | Drives the Nous Portal device-code sign-in. Spawns `hermes auth add nous --no-browser` with `PYTHONUNBUFFERED=1` (Python block-buffers without it, stalling the flow). Regex-extracts `verification_uri_complete` + `user_code` from stdout, auto-opens the browser via `NSWorkspace`, confirms success by re-reading `auth.json`, detects the `subscription_required` failure and extracts the billing URL. Parsers are `nonisolated static` for easy testing. |
 | [`ProjectDashboardService`](https://github.com/awizemann/scarf/blob/main/scarf/scarf/Core/Services/ProjectDashboardService.swift) | `Sendable struct` | ~71 | Loads/saves the project registry and per-project `.scarf/dashboard.json`. |
 | [`UpdaterService`](https://github.com/awizemann/scarf/blob/main/scarf/scarf/Core/Services/UpdaterService.swift) | `@MainActor @Observable` | ~41 | Thin Sparkle wrapper exposing the auto-check toggle, last-check date, and a "check now" trigger. |
+
+## v2.5 additions (in ScarfCore — shared across Mac + iOS)
+
+| Service | Isolation | Purpose |
+|---|---|---|
+| `SessionAttributionService` | `Sendable struct` | Owns `~/.hermes/scarf/session_project_map.json`. Records which Hermes session belongs to which project so both clients render project badges and the per-project Sessions tab. Read on every Dashboard refresh; write when project-scoped chat starts a new session. |
+| `ProjectAgentContextService` | `Sendable struct` | Idempotently maintains the `<!-- scarf-project:begin -->` block in `<project>/AGENTS.md`. Surfaces project name, dashboard path, configuration field names (never values — Keychain refs only), and registered cron jobs. Bounded so template-author content outside the markers is preserved across refreshes. |
+| `CronScheduleFormatter` | `Sendable enum` | Pure-Swift cron-string → English translation. Recognizes the common shapes (`*/N * * * *`, `0 H * * *`, `0 H * * 1-5`, `@hourly` / `@daily` / `@weekly` / `@monthly`); falls back to the raw expression for anything custom. Used by Mac Cron Manager + iOS Cron list. |
+| `GitBranchService` | `Sendable struct` | Single SSH `git rev-parse --abbrev-ref HEAD` per session start; surfaces the project's current branch as a chip in the chat header. Nil-out gracefully on non-git dirs / missing git / SSH errors. |
+| `SkillSnapshotService` | `Sendable struct` | Per-server snapshot of `[skillId: signature]` (file count + sorted file names). When the snapshot changes between visits, the Skills tab shows a "What's New" pill. Persisted to `~/Library/Application Support/com.scarf/skill-snapshots/<serverID>.json` (Mac) / `UserDefaults` (iOS). |
+| `SkillPrereqService` | `Sendable struct` | Probes for a host-side binary via the transport (`which <name>`); surfaces a yellow banner on a skill detail when a prerequisite is missing. Currently feeds the `design-md` skill's `npx` check; pluggable for future prereq surfaces. |
+| `ProjectSlashCommandService` | `Sendable struct` | Reads / writes `<project>/.scarf/slash-commands/<name>.md` files with YAML frontmatter; expands `{{argument}}` and `{{argument \| default: "..."}}` substitutions; renders `<!-- scarf-slash:<name> -->` markers in expanded prompts so the agent can recognize them in transcripts. Used by Mac authoring tab + iOS read-only browser. See [Slash Commands](Slash-Commands). |
+| `SpotifyAuthFlow` | `@Observable @MainActor` | Drives the Spotify OAuth handshake on Mac (5-state machine: starting → waiting → verifying → success / failure). Mirrors the v2.3 `NousAuthFlow` pattern. iOS surfaces a documentation row instead — phone OAuth flows are their own UX problem. |
+
+## v2.5 additions (iOS-only — in ScarfIOS)
+
+| Service | Purpose |
+|---|---|
+| `KeychainSSHKeyStore` | Per-server Ed25519 keypair persistence in the iOS Keychain (`com.scarf.ssh-key` service, `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`). v2 multi-server format: account `"server-key:<UUID>"`. Auto-migrates v1 (`"primary"` account) on first `listAll`. Wipe via single `SecItemDelete`. |
+| `CitadelSSHService` | Pure-Swift Ed25519 keypair generation + connection probes via Citadel. Used by Onboarding's "Generate Key" + "Test Connection" steps. |
+| `CitadelServerTransport` | Citadel-backed implementation of `ServerTransport` — drives `executeCommandStream` for resilient stdout capture (preserves output on non-zero exit) and prepends `PATH=$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH` so non-interactive sessions resolve `hermes` and its sub-tools without sourcing user shell rc files. |
+
+See [ScarfCore Package](ScarfCore-Package) for the package architecture and how to add a new shared service.
 
 ## Patterns shared across the layer
 
@@ -31,4 +56,4 @@ The 11 services under [`scarf/scarf/scarf/Core/Services/`](https://github.com/aw
 See [Adding a Service](Adding-a-Service) for the recipe. Short version: take `ServerContext` in `init`, decide isolation (`actor` for stateful, `struct` for stateless), expose async public methods, route I/O through `context.transport`.
 
 ---
-_Last updated: 2026-04-24 — Scarf v2.3.0_
+_Last updated: 2026-04-25 — Scarf v2.5.0 (ScarfCore extraction + 9 new services)_

@@ -18,6 +18,8 @@ Both clients talk to the same Hermes host with the same paths and the same data.
 | **Skills tree** | Yes | Yes (read-only) | iOS won't grow a skill editor — too cramped. |
 | **Settings (read)** | Yes (full YAML) | Yes (full YAML) | — |
 | **Settings (write)** | Yes (full YAML editor) | **No** | iOS deferred. The plan was a curated `hermes config set <key> <value>` shell-out for 7 keys; that landed in the codebase but isn't surfaced in v1 because changing settings remotely without local validation is too easy to break. Mac stays the canonical editor. |
+| **Slash commands — author** _(v2.5)_ | Yes (per-project tab + live preview) | **No** | Multi-line markdown editing on a phone keyboard is its own UX problem; iOS gets a read-only browser instead. |
+| **Slash commands — invoke / browse** _(v2.5)_ | Yes (slash menu) | Yes (read-only browser sheet) | — |
 | **Templates — install** | Yes | No | Templates are a content-creation surface; iOS won't get a UI for it in v1. Use Mac. |
 | **Templates — uninstall** | Yes | No | Same. |
 | **Templates — author / export** | Yes | No | Same. |

@@ -132,6 +132,8 @@ And optionally:
 ├── skills/
 │   └── <skill-name>/
 │       └── SKILL.md
+├── slash-commands/         # NEW in schemaVersion 3 (v2.5)
+│   └── <name>.md           # one Markdown file per project-scoped slash command
 ├── cron/
 │   └── jobs.json           # array of cron job definitions
 └── memory/
@@ -142,7 +144,7 @@ And optionally:
 
 ```json
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "id": "yourname/your-template",
   "name": "Your Template",
   "version": "1.0.0",
@@ -155,6 +157,7 @@ And optionally:
     "agentsMd": true,
     "instructions": ["CLAUDE.md"],
     "skills": ["example-skill"],
+    "slashCommands": ["audit-prs", "summarize-week"],
     "cron": 1,
     "memory": true,
     "config": 2
@@ -173,7 +176,13 @@ And optionally:
 }
 ```
 
-The `contents` block is a *claim* — the installer verifies every claim against the actual zip entries before anything touches disk. A bundle that ships 2 cron jobs while claiming `"cron": 1` is refused at load time.
+The `contents` block is a *claim* — the installer verifies every claim against the actual zip entries before anything touches disk. A bundle that ships 2 cron jobs while claiming `"cron": 1` is refused at load time. Same applies to `slashCommands` — every name must have a matching `slash-commands/<name>.md` file at the bundle root.
+
+### `slashCommands` (v2.5+, schemaVersion 3)
+
+Templates can ship project-scoped slash commands by listing each name in `contents.slashCommands` and including a matching `slash-commands/<name>.md` file at the bundle root. The installer copies them to `<project>/.scarf/slash-commands/` and tracks them in the lock file. **User-authored slash commands in the same directory survive uninstall** — only the template-shipped ones are removed.
+
+`schemaVersion` bumps to **3** only when a bundle ships slash commands. v1 and v2 bundles continue to install identically (the installer accepts schemaVersion 1, 2, and 3). See [Slash Commands](Slash-Commands) for the file format and substitution rules.
 
 ### `AGENTS.md` contract
 
@@ -276,4 +285,4 @@ Use `{{PROJECT_DIR}}` in the cron prompt. Hermes doesn't set a CWD for cron runs
 - [Release Notes Index](Release-Notes-Index) — v2.2.0 for the full launch notes.
 
 ---
-_Last updated: 2026-04-23 — Scarf v2.2.0_
+_Last updated: 2026-04-25 — Scarf v2.5.0 (schemaVersion 3 — slash commands)_

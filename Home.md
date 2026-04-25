@@ -2,22 +2,26 @@
 
 A native macOS companion app for the [Hermes AI agent](https://github.com/hermes-ai/hermes-agent). Full visibility into what Hermes is doing, when, and what it creates — across one local install or many remote ones.
 
-**Latest release:** [v2.5.0](https://github.com/awizemann/scarf/releases/tag/v2.5.0) — ScarfGo iOS companion + Mac Sessions parity. Bump this line after `scripts/release.sh` completes the v2.5 publish in Phase G.
-**Latest mobile:** ScarfGo public TestFlight — see [ScarfGo](ScarfGo) for the invite link.
+**Latest release:** [v2.5.0](https://github.com/awizemann/scarf/releases/tag/v2.5.0) — ScarfGo iOS companion + ScarfDesign overhaul + Hermes v0.11 chat parity.
+**Latest mobile:** [Join the public TestFlight](https://testflight.apple.com/join/qCrRpcTz). The link is live now but only accepts new beta testers once Apple's Beta Review approves the first build — see [ScarfGo](ScarfGo) for the full feature tour.
 **Targets Hermes:** v0.11.0 (v2026.4.23) — `/steer`, new state.db columns, design-md/spotify skills, SKILL.md frontmatter chips. v0.10.0 still works for everything that didn't change.
-**Available in:** English, Simplified Chinese (zh-Hans), German (de), French (fr), Spanish (es), Japanese (ja), Brazilian Portuguese (pt-BR). See [Localization](Localization).
+**Available in:** English, Simplified Chinese (zh-Hans), German (de), French (fr), Spanish (es), Japanese (ja), Brazilian Portuguese (pt-BR). See [Localization](Localization). _ScarfGo is English-only in v1._
 
 ## Quick links
 
 - [Installation](Installation) — download, first launch, system requirements (Mac)
 - **[ScarfGo](ScarfGo)** — the iPhone companion (public TestFlight from v2.5)
+- **[ScarfGo Onboarding](ScarfGo-Onboarding)** — SSH keys, paste-public-key, connection test
 - [Platform Differences](Platform-Differences) — Mac vs iOS feature matrix
 - [First Run](First-Run) — what Scarf expects in `~/.hermes/`
 - [Project Templates](Project-Templates) — `.scarftemplate` bundles, install / export / author
-- [Architecture Overview](Architecture-Overview) — MVVM-F, services, transport
+- **[Slash Commands](Slash-Commands)** — author project-scoped slash commands (v2.5+)
+- **[Design System](Design-System)** — ScarfColor / ScarfFont / components reference
+- [Architecture Overview](Architecture-Overview) — MVVM-F, services, transport, ScarfCore
 - [Servers & Remote](Servers-and-Remote) — adding remote Hermes hosts over SSH
 - [Localization](Localization) — supported languages + how to contribute a new one
 - [Release Notes Index](Release-Notes-Index) — every version's notes
+- [Privacy Policy](Privacy-Policy) · [Support](Support) — what data the apps access; how to get help
 - [Wiki Maintenance](Wiki-Maintenance) — how this wiki is edited and kept in sync
 
 ## What Scarf does
@@ -36,4 +40,4 @@ Scarf 2.0 is a multi-window app — one window per Hermes server, local or remot
 Open-source (MIT), 160+ stars, actively maintained. See [Roadmap](Roadmap) for what's coming.
 
 ---
-_Last updated: 2026-04-25 — Scarf v2.5.0 queued + ScarfGo public TestFlight_
+_Last updated: 2026-04-25 — Scarf v2.5.0 + ScarfGo public TestFlight_

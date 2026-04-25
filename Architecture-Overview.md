@@ -5,16 +5,29 @@ Scarf is a SwiftUI app organized around **MVVM-F** (Model-View-ViewModel-Feature
 ## Layering at a glance
 
 ```
-Features/             SwiftUI views + @Observable ViewModels (one per capability)
-Navigation/           AppCoordinator (single source of truth for navigation state)
-Core/Services/        Shared services injected via .environment()
-Core/Models/          Plain Codable structs
-Core/Transport/       Local + SSH transport behind one protocol
-Core/Persistence/     Server registry (Codable plist)
-Core/Utilities/       Markdown rendering, shared helpers
+Mac target (scarf):
+  scarf/Features/         SwiftUI views + @Observable ViewModels (one per capability)
+  scarf/Navigation/       AppCoordinator (single source of truth for nav state)
+  scarf/Core/Services/    Mac-only services (SwiftTerm bridge, Sparkle wrapper)
+  scarf/Core/Persistence/ Server registry (Codable plist)
+
+iOS target (scarf mobile):
+  Scarf iOS/App/          ScarfGoTabRoot, ScarfGoCoordinator, theme glue
+  Scarf iOS/Onboarding/   SSH key generation, paste-public-key, connection test
+  Scarf iOS/<feature>/    Dashboard, Chat, Projects, Skills, Memory, Cron, Settings, Servers, Notifications
+
+Shared (Packages/):
+  ScarfCore               Models, services, view-models, transport protocol, ACP
+                          client, parsers, security helpers — consumed by both
+                          targets via local SPM package.
+  ScarfIOS                Citadel-backed SSH transport, KeychainSSHKeyStore, the
+                          iOS-specific bits that can't compile on macOS.
+  ScarfDesign             Rust palette, ScarfFont scale, ScarfSpace/Radius/Shadow
+                          tokens, reusable components (PageHeader, Card, Badge,
+                          TextField, four button styles). Linked into both targets.
 ```
 
-See [Core Services](Core-Services), [Data Model](Data-Model), [Transport Layer](Transport-Layer), and [Sidebar & Navigation](Sidebar-and-Navigation) for the detail per layer.
+See [Core Services](Core-Services), [Data Model](Data-Model), [Transport Layer](Transport-Layer), [ScarfCore Package](ScarfCore-Package), [Design System](Design-System), and [Sidebar & Navigation](Sidebar-and-Navigation) for the detail per layer.
 
 ## Key invariants
 
@@ -30,16 +43,18 @@ A single `@Observable AppCoordinator` holds `selectedSection: SidebarSection`, `
 
 The sidebar groups capabilities into four sections: **Monitor**, **Interact**, **Configure**, **Manage**. See [Sidebar & Navigation](Sidebar-and-Navigation) for the full section list.
 
-## Multi-server: one window per server
+## Multi-server: one window per server (Mac) / one tab root per server (iOS)
 
-Scarf 2.0 is multi-window. Each window binds to exactly one **`ServerContext`** — either the local `~/.hermes/` (synthesized automatically) or a remote SSH host. Windows are independent; opening a second window for a different server gives you side-by-side state.
+Scarf 2.0 is multi-window on Mac. Each window binds to exactly one **`ServerContext`** — either the local `~/.hermes/` (synthesized automatically) or a remote SSH host. Windows are independent; opening a second window for a different server gives you side-by-side state.
 
-Server state lives in the `ServerRegistry` (`Core/Persistence/`), which serializes to `~/Library/Preferences/com.scarf.app`. A window's `ServerContext` is built once and provides the unified API services use:
+ScarfGo (iOS) uses the same `ServerContext` abstraction but with a single-window TabView. Switching servers from the Servers list rebuilds the `ScarfGoTabRoot` against the new context — same effect as opening a different window on Mac.
+
+Server state lives in the `ServerRegistry` (Mac: Codable plist in `~/Library/Preferences/com.scarf.app`; iOS: `UserDefaults` under `com.scarf.ios.servers.v2` + per-server SSH keys in the iOS Keychain). A window's `ServerContext` is built once and provides the unified API services use:
 
 - `context.readText(path)` / `writeText(path, body)` — file I/O via the active transport.
 - `context.runHermes(args…)` — invokes `hermes` locally or `ssh host -- hermes` remotely.
-- `context.openInLocalEditor(path)` — pulls remote files local first, then opens.
-- `context.transport` — `LocalTransport` or `SSHTransport`, both implementing `ServerTransport`.
+- `context.openInLocalEditor(path)` — pulls remote files local first, then opens (Mac only).
+- `context.transport` — `LocalTransport` (Mac local), `SSHTransport` (Mac remote, OpenSSH-driven), or `CitadelServerTransport` (iOS, pure-Swift Citadel). All three implement `ServerTransport`.
 
 Services receive a `ServerContext`, never raw `FileManager`, `Process`, or `NSWorkspace.open` for Hermes paths. See [Transport Layer](Transport-Layer) for the protocol details.
 
@@ -56,4 +71,4 @@ The Rich Chat surface speaks the Hermes Agent Client Protocol (ACP) — a JSON-R
 `UpdaterService` is a thin wrapper around Sparkle. The appcast lives at `https://awizemann.github.io/scarf/appcast.xml` (gh-pages branch); each entry is EdDSA-signed by the release script. See [Release Process](Release-Process).
 
 ---
-_Last updated: 2026-04-20 — Scarf v2.0.1_
+_Last updated: 2026-04-25 — Scarf v2.5.0 (ScarfCore + ScarfIOS + ScarfDesign extraction)_
