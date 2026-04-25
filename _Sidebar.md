@@ -40,6 +40,9 @@
 - [Hermes Version Compatibility](Hermes-Version-Compatibility)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
 
+**Troubleshooting**
+- [Slow Chat Startup](Troubleshooting-Slow-Chat-Startup)
+
 **Contributing**
 - [Contributing](Contributing)
 - [Wiki Maintenance](Wiki-Maintenance)
