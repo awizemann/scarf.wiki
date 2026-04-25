@@ -4,6 +4,10 @@
 - [Updating](Updating)
 - [Uninstalling](Uninstalling)
 
+**ScarfGo (iOS)**
+- [ScarfGo](ScarfGo)
+- [Platform Differences](Platform-Differences)
+
 **User Guide**
 - [Dashboard](Dashboard)
 - [Insights & Activity](Insights-and-Activity)
@@ -39,6 +43,7 @@
 **Contributing**
 - [Contributing](Contributing)
 - [Wiki Maintenance](Wiki-Maintenance)
+- [ScarfGo Roadmap](ScarfGo-Roadmap) (dev reference)
 
 **Release History**
 - [Release Notes Index](Release-Notes-Index)
