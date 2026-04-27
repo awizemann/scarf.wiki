@@ -47,7 +47,19 @@ If the connection pill is green but the Dashboard shows "Stopped", "unknown", or
 
 For the "profile is active" case the popover includes a copy-paste `hermes profile use default` command. See [Projects & Profiles](Projects-and-Profiles) for the full Hermes v0.11 profile model.
 
-**Pill probes `state.db`, not `config.yaml`** _(v2.5.2+)._ The tier-2 readability check now targets `~/.hermes/state.db` because that's the file Scarf actively reads on every Dashboard / Sessions / Chat tick. Hermes v0.11+ doesn't materialize `config.yaml` until the user explicitly changes a setting — a freshly-installed working Hermes would otherwise be marked "degraded — config missing" indefinitely. `state.db` is created on the first agent run and is the actual surface Scarf depends on.
+**Pill probes `state.db`, not `config.yaml`** _(v2.5.2+)._ The tier-2 readability check now targets `~/.hermes/state.db` because that's the file Scarf actively reads on every Dashboard / Sessions / Chat tick. Hermes v0.11+ doesn't materialize `config.yaml` until the user explicitly changes a setting — a freshly-installed working Hermes would otherwise be marked "degraded — config missing" indefinitely. `state.db` is created on the first agent run and is the actual surface Scarf depends on. The Manage Servers → Run Diagnostics sheet treats `config.yaml` checks the same way: present-and-readable PASS, exists-but-unreadable FAIL, and missing-entirely SKIP (informational, doesn't drag the score).
+
+## Project-shadowed Hermes home _(v2.5.2+)_
+
+Hermes' CLI uses the closest `.hermes/` directory as `$HERMES_HOME` when invoked from inside a directory that has one. If a registered Scarf project carries its own `<project>/.hermes/` (commonly because it was seeded from another machine, checked into git, or because Hermes' first-run setup happened with that directory as `cwd`), every `hermes` invocation from inside that project silently binds to the project-local home — credentials, config, sessions, skills, and memories all land there instead of `~/.hermes/`.
+
+Symptoms users hit:
+
+- They run `hermes auth add nous` during setup; Scarf's Credential Pools view never sees Nous and the Chat tab keeps showing "No AI provider credentials detected."
+- New chats started outside that project don't have access to credentials the user thought they registered.
+- Dashboard stats, Sessions, and Activity reflect only the global `state.db` while the agent's actual work is being persisted into the project-local one.
+
+The Mac Dashboard surfaces a yellow banner ("Project-local Hermes home shadowing global setup") listing every affected project with `auth.json present` / `state.db present` chips. Each row has a **Copy fix command** button that emits a one-liner like `cp <project>/.hermes/auth.json ~/.hermes/auth.json && chmod 600 ~/.hermes/auth.json` for the user to run on the remote — Scarf doesn't auto-migrate because picking which project-local files to keep vs. discard requires user judgement (e.g. an in-flight session might be worth importing rather than abandoning). Once auth.json is consolidated, the next probe tick clears the banner and the credential pool / chat surfaces pick up the provider.
 
 **Manage Servers → 🩺 Run Diagnostics** runs **fourteen** checks in one SSH session: connectivity, `sqlite3` presence, read access to `config.yaml` and `state.db`, the effective non-login `$PATH`, etc. Each failure explains itself with a remediation hint. **Copy Full Report** dumps the whole output for bug reports.
 
