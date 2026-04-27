@@ -49,4 +49,4 @@ Quick Commands live in `config.yaml` under the `quick_commands` key.
 - [Hermes Paths](Hermes-Paths) — where `.env`, `config.yaml`, and `personalities/` live.
 
 ---
-_Last updated: 2026-04-20 — Scarf v2.0.1_
+_Last updated: 2026-04-25 — Scarf v2.5.0 (no behavior changes since v2.0.1; refresh footer)_

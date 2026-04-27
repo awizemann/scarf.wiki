@@ -5,9 +5,9 @@ Thanks for your interest in contributing to Scarf. The canonical contributor gui
 ## Quick start
 
 1. Fork and clone <https://github.com/awizemann/scarf>.
-2. Open `scarf/scarf.xcodeproj` in Xcode 16+.
-3. Build and run (requires macOS 14.6+ and Hermes installed at `~/.hermes/`).
-4. Read [Build & Run](Build-and-Run) for the codebase tour and [Architecture Overview](Architecture-Overview) for the layering.
+2. Open `scarf/scarf.xcodeproj` in Xcode 16+. Two app targets: `scarf` (macOS) and `scarf mobile` (ScarfGo, iOS). Both share the local SwiftPM packages [ScarfCore](ScarfCore-Package), `ScarfIOS`, and [ScarfDesign](Design-System).
+3. Build and run (requires macOS 14.6+ and Hermes installed at `~/.hermes/` for the local Mac window; iOS sim or device + a SSH-reachable Hermes host for ScarfGo).
+4. Read [Build & Run](Build-and-Run) for the codebase tour, [Architecture Overview](Architecture-Overview) for the layering, and [Design System](Design-System) for the rust palette + token usage.
 
 ## Code conventions
 
@@ -22,8 +22,11 @@ The full list is in [`CONTRIBUTING.md`](https://github.com/awizemann/scarf/blob/
 
 ## What's good to work on
 
-- Anything in the [Roadmap](Roadmap).
-- Test coverage — see [Testing](Testing) for the highest-value gaps.
+- Anything in the [Roadmap](Roadmap) or [ScarfGo Roadmap](ScarfGo-Roadmap).
+- iOS-specific gaps — Cron editor, Settings full-YAML editor, Insights / Activity views, iPad layout polish, push notifications wiring once Hermes ships a sender. See [Platform Differences](Platform-Differences).
+- Test coverage — see [Testing](Testing) for the highest-value remaining gaps (UI tests, log streaming).
+- iOS localization — strings are extracted; translations welcome. See [Localization](Localization).
+- Templates for the public catalog — see [Project Templates](Project-Templates) and the catalog at [awizemann.github.io/scarf/templates/](https://awizemann.github.io/scarf/templates/).
 - Wiki content — every stub on the wiki is a pull request opportunity. See [Wiki Maintenance](Wiki-Maintenance) for the workflow.
 - Bug reports with reproducible steps.
 
@@ -32,7 +35,10 @@ The full list is in [`CONTRIBUTING.md`](https://github.com/awizemann/scarf/blob/
 1. Open an issue first describing the change. This avoids rework if the maintainer has constraints in mind.
 2. One feature or fix per PR — keeps reviews tight.
 3. Include a clear description of what changed and why.
-4. Ensure `xcodebuild -project scarf/scarf.xcodeproj -scheme scarf build` succeeds with zero warnings.
+4. Ensure both schemes build clean:
+   - `xcodebuild -project scarf/scarf.xcodeproj -scheme scarf -configuration Debug build`
+   - `xcodebuild -project scarf/scarf.xcodeproj -scheme "scarf mobile" -configuration Debug -destination "generic/platform=iOS Simulator" build`
+5. Run the ScarfCore test suite if you touched anything in `Packages/ScarfCore`: `swift test --package-path scarf/Packages/ScarfCore`.
 
 ## Reporting issues
 
@@ -57,4 +63,4 @@ Two paths:
 Be kind, be specific, assume good faith. Disagreements about technical direction are welcome; personal attacks aren't.
 
 ---
-_Last updated: 2026-04-20 — Scarf v2.0.1_
+_Last updated: 2026-04-25 — Scarf v2.5.0 (two targets, ScarfCore tests, iOS contribution areas)_

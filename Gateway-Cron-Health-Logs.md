@@ -19,7 +19,7 @@ View and edit Hermes scheduled jobs (`~/.hermes/cron/jobs.json`):
 | Column | What it shows |
 |---|---|
 | Name | The job's display name. |
-| Schedule | Cron expression or run-at timestamp. |
+| Schedule | **Human-readable phrase** _(v2.5+)_ — "Every 6 hours", "Weekdays at 09:00", "@hourly", etc. — falling back to the raw cron expression for anything the formatter doesn't recognize. Backed by [`CronScheduleFormatter`](Core-Services); ScarfGo renders the same text. |
 | State | `enabled` / `paused` / `failed` / `running` with an icon. |
 | Last run / next run | Timestamps. |
 | Delivery | Channel format like `discord:chat:thread`. |
@@ -84,16 +84,18 @@ Restructured in 1.6 into a 10-tab layout exposing ~60 previously hidden config f
 |---|---|
 | **General** | Updates (Sparkle toggle + manual check), basic preferences. |
 | **Display** | Streaming, reasoning visibility, cost display, verbose mode. |
-| **Agent** | Model picker (backed by models.dev catalog — 111 providers), max turns, approval mode, reasoning effort. |
+| **Agent** | Model picker (backed by models.dev catalog — 111 providers + 6 overlay-only providers from `HERMES_OVERLAYS`), max turns, approval mode, reasoning effort. |
 | **Terminal** | Terminal backend, Docker / container settings, modal options. |
 | **Browser** | Browser backend selection. |
 | **Voice** | TTS / STT providers, PTT, silence threshold (default 200ms). |
-| **Memory** | `memory_enabled`, `memory_char_limit`, `user_char_limit`, `memory_provider`. |
+| **Memory** | `memory_enabled`, `memory_char_limit`, `user_char_limit`, `memory_provider`. **Reset memory** _(v2.5+)_ — a toolbar button on Memory views (Mac + iOS) runs `hermes memory reset --yes` with a destructive-confirmation dialog. |
 | **Aux Models** | All 8 auxiliary model tasks (vision, web extract, compression, delegation, etc.). |
 | **Security** | Tirith sandbox, command allowlist, website blocklist, redaction. |
 | **Advanced** | Logging level / rotation, checkpoints, human-delay simulation, compression thresholds. |
 
 **Backup & Restore** lives at the bottom — wraps `hermes backup` (zips the current profile) and `hermes import` (unzips into the active profile). One-click via `context.runHermes`.
+
+ScarfGo's Settings tab is **read view + Quick Edits** — see [ScarfGo](ScarfGo) and [Platform Differences](Platform-Differences). The 7 quick-edit keys (`model.default` / `provider`, `agent.approval_mode` / `max_turns`, `display.streaming` / `show_cost` / `show_reasoning`) shell out to `hermes config set`. Other keys remain read-only on iOS.
 
 ## Related pages
 
@@ -102,4 +104,4 @@ Restructured in 1.6 into a 10-tab layout exposing ~60 previously hidden config f
 - [Updating](Updating) — Sparkle, the appcast, and how the auto-update flow works.
 
 ---
-_Last updated: 2026-04-24 — Scarf v2.3 (Web Dashboard launcher in Health; ships in v2.4)_
+_Last updated: 2026-04-25 — Scarf v2.5.0 (human-readable cron schedules, hermes memory reset, ScarfGo Quick Edits cross-link)_

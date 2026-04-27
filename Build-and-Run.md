@@ -1,12 +1,13 @@
 # Build and Run
 
-Scarf is a single Xcode target with one SPM dependency (Sparkle). No CocoaPods, no Carthage, no submodules.
+Scarf is one Xcode project with **two app targets**: `scarf` (the macOS app) and `scarf mobile` (ScarfGo, iOS). Both targets share three local SwiftPM packages (`ScarfCore`, `ScarfIOS`, `ScarfDesign`) and pull in Sparkle (Mac auto-update) + Citadel (iOS pure-Swift SSH) as remote dependencies. No CocoaPods, no Carthage, no submodules.
 
 ## Prerequisites
 
 - **macOS 14.6+ (Sonoma)** on the dev machine.
 - **Xcode 16.0+**.
-- **Hermes** at `~/.hermes/` (so the local server window has something to point at — see [First Run](First-Run)).
+- **Hermes** at `~/.hermes/` (so the local Mac window has something to point at — see [First Run](First-Run)).
+- For iOS: **Xcode iOS 18.0 simulator** (or a real iPhone running iOS 18+) and a Hermes-running host you can SSH to from the simulator.
 
 ## Open in Xcode
 
@@ -22,6 +23,8 @@ Build with ⌘B; run with ⌘R.
 
 ## Build from the command line
 
+### Mac scheme (`scarf`)
+
 Debug build:
 
 ```bash
@@ -36,6 +39,18 @@ xcodebuild -project scarf/scarf.xcodeproj -scheme scarf \
   -arch arm64 -arch x86_64 ONLY_ACTIVE_ARCH=NO build
 ```
 
+### iOS scheme (`scarf mobile`)
+
+Debug build for the simulator (no physical device needed):
+
+```bash
+xcodebuild -project scarf/scarf.xcodeproj -scheme "scarf mobile" \
+  -configuration Debug \
+  -destination "generic/platform=iOS Simulator" build
+```
+
+The iOS target is iPhone-only as of v2.5: `TARGETED_DEVICE_FAMILY = 1`, `SUPPORTS_MACCATALYST = NO`, `SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO`.
+
 ## Project layout
 
 ```
@@ -43,31 +58,53 @@ scarf/                       repo root
   CLAUDE.md                  project instructions for Claude Code
   CONTRIBUTING.md
   README.md
-  releases/v<ver>/           per-version notes + appcast entry
+  icon-v2.5.png              README hero icon
+  assets/screenshots/        ScarfGo screenshot gallery (in README)
+  design/                    Reference UI kit (JSX mockups + token bundle source)
+  releases/v<ver>/           per-version notes (RELEASE_NOTES.md, TESTFLIGHT_CHECKLIST.md, APP_STORE_METADATA.md)
+  templates/                 Community .scarftemplate catalog source
+  tools/                     build-catalog.py + tests
   scripts/
-    release.sh               full release pipeline
-    wiki.sh                  this wiki helper
-    ExportOptions.plist
+    release.sh               Mac release pipeline (archive + notarize + appcast + tag)
+    wiki.sh                  GitHub wiki helper
+    catalog.sh               .scarftemplate catalog publishing
   scarf/                     Xcode project root
-    scarf.xcodeproj
-    docs/                    internal dev notes (PRD, Discovery, ARCH)
-    standards/               read-only reference standards
-    scarf/                   APP TARGET — start here
-      scarfApp.swift         @main App
-      ContentView.swift      window root
+    scarf.xcodeproj          Two targets: scarf, scarf mobile
+    docs/                    Internal dev notes + PRIVACY_POLICY.md
+    Packages/                Local SwiftPM packages
+      ScarfCore/             Shared models, services, view-models, transport,
+                             ACP, parsing, security — Mac + iOS both link this
+      ScarfIOS/              iOS-only: CitadelServerTransport, KeychainSSHKeyStore,
+                             SSHExecACPChannel, CitadelSSHService
+      ScarfDesign/           Rust palette + tokens + components — Mac + iOS
+    scarf/                   MAC TARGET — start here
+      scarfApp.swift         @main App, multi-window, ServerLiveStatus polling
+      ContentView.swift      window root, detail view switch
       Core/
-        Services/            9 services
-        Models/              13+ models
-        Transport/           4 transport files
-        Persistence/         ServerRegistry
-        Utilities/           markdown helpers
-      Features/              25 feature modules
+        Services/            Mac-only services (Sparkle wrapper, etc.)
+        Persistence/         ServerRegistry (plist)
+      Features/              Mac feature modules
       Navigation/            AppCoordinator + SidebarView
-      Assets.xcassets
-      Info.plist
-      scarf.entitlements
-    scarfTests/
-    scarfUITests/
+      Assets.xcassets        Mac app icon (rust set), AccentColor
+      Info.plist + scarf.entitlements
+    Scarf iOS/               iOS TARGET — ScarfGo
+      App/                   ScarfGoTabRoot, ScarfGoCoordinator, theme glue
+      Onboarding/            SSH key generation + connection test
+      Servers/               Multi-server list + Forget flow
+      Dashboard/             Stats grid + recent sessions + Switch server button
+      Chat/                  Single-column chat + composer + project picker
+      Projects/              Project detail tabs (Dashboard / Site / Sessions)
+      Skills/                Hub / Installed / Updates sub-tabs
+      Memory/                MEMORY.md + USER.md editor
+      Cron/                  Read-only list with human-readable schedules
+      Settings/              Read view + Quick Edits sheet (7 keys)
+      Components/            ScarfDesign-wrapped iOS controls
+      Notifications/         APNs skeleton (gated apnsEnabled = false)
+      Assets.xcassets        iOS rust app icon set + accent color
+    scarfTests/              Mac target unit tests (Swift Testing)
+    scarfUITests/            Mac UI tests
+    Scarf iOSTests/          iOS unit test placeholder
+    Scarf iOSUITests/        iOS UI test placeholder
 ```
 
 ## Swift 6 concurrency
@@ -79,23 +116,32 @@ The project compiles with strict concurrency on. Two non-negotiables ([detail in
 
 ## What to look at first
 
-1. [`scarfApp.swift`](https://github.com/awizemann/scarf/blob/main/scarf/scarf/scarfApp.swift) — App entry point, multi-window setup, `ContextBoundRoot` injecting the `ServerContext` and friends.
-2. [`Navigation/AppCoordinator.swift`](https://github.com/awizemann/scarf/blob/main/scarf/scarf/Navigation/AppCoordinator.swift) — single source of truth for navigation.
-3. [`Core/Models/ServerContext.swift`](https://github.com/awizemann/scarf/blob/main/scarf/scarf/Core/Models/ServerContext.swift) — the unified handle to a Hermes install.
-4. [`Core/Transport/`](https://github.com/awizemann/scarf/tree/main/scarf/scarf/Core/Transport) — local vs. SSH abstraction.
-5. Any feature module under [`Features/`](https://github.com/awizemann/scarf/tree/main/scarf/scarf/Features) for the MVVM-F shape.
+1. [`scarfApp.swift`](https://github.com/awizemann/scarf/blob/main/scarf/scarf/scarfApp.swift) — Mac app entry point, multi-window setup, `ContextBoundRoot` injecting the `ServerContext` and friends.
+2. [`Navigation/AppCoordinator.swift`](https://github.com/awizemann/scarf/blob/main/scarf/scarf/Navigation/AppCoordinator.swift) — single source of truth for Mac navigation.
+3. [`Models/ServerContext.swift`](https://github.com/awizemann/scarf/blob/main/scarf/Packages/ScarfCore/Sources/ScarfCore/Models/ServerContext.swift) — the unified handle to a Hermes install (used by both targets).
+4. [`Transport/`](https://github.com/awizemann/scarf/tree/main/scarf/Packages/ScarfCore/Sources/ScarfCore/Transport) (LocalTransport + SSHTransport) and [`ScarfIOS/CitadelServerTransport.swift`](https://github.com/awizemann/scarf/blob/main/scarf/Packages/ScarfIOS/Sources/ScarfIOS/CitadelServerTransport.swift) — the three transport implementations.
+5. Any feature module under [`scarf/Features/`](https://github.com/awizemann/scarf/tree/main/scarf/scarf/Features) for the Mac MVVM-F shape, or under [`Scarf iOS/`](https://github.com/awizemann/scarf/tree/main/scarf/Scarf%20iOS) for the iOS equivalents.
+6. [`ScarfGoTabRoot.swift`](https://github.com/awizemann/scarf/blob/main/scarf/Scarf%20iOS/App/ScarfGoTabRoot.swift) — iOS root, 5-tab navigation, ServerContext wiring.
 
 ## Running tests
+
+Mac target tests:
 
 ```bash
 xcodebuild test -project scarf/scarf.xcodeproj -scheme scarf
 ```
 
-See [Testing](Testing) for what is and isn't tested.
+ScarfCore SwiftPM tests (the bulk of v2.5 coverage — 14 test suites):
+
+```bash
+swift test --package-path scarf/Packages/ScarfCore
+```
+
+See [Testing](Testing) for the full inventory.
 
 ## Releasing
 
-Don't run `xcodebuild archive` / `notarytool` / `gh release create` by hand — use the release script. See [Release Process](Release-Process).
+The Mac release runs through `./scripts/release.sh <version>` — don't invoke `xcodebuild archive` / `notarytool` / `gh release create` by hand. The iOS release is a separate Xcode Archive + App Store Connect upload (see [`releases/v<ver>/TESTFLIGHT_CHECKLIST.md`](https://github.com/awizemann/scarf/blob/main/releases/v2.5.0/TESTFLIGHT_CHECKLIST.md) and [`APP_STORE_METADATA.md`](https://github.com/awizemann/scarf/blob/main/releases/v2.5.0/APP_STORE_METADATA.md)). See [Release Process](Release-Process).
 
 ---
-_Last updated: 2026-04-20 — Scarf v2.0.1_
+_Last updated: 2026-04-25 — Scarf v2.5.0 (two targets, ScarfCore + ScarfIOS + ScarfDesign packages, iPhone-only iOS)_

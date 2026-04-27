@@ -17,7 +17,7 @@ Both clients talk to the same Hermes host with the same paths and the same data.
 | **Cron editor (write)** | Yes | No | Mac builds a richer editor sheet; iOS read-only in v1. Coming. |
 | **Skills tree** | Yes | Yes (read-only) | iOS won't grow a skill editor — too cramped. |
 | **Settings (read)** | Yes (full YAML) | Yes (full YAML) | — |
-| **Settings (write)** | Yes (full YAML editor) | **No** | iOS deferred. The plan was a curated `hermes config set <key> <value>` shell-out for 7 keys; that landed in the codebase but isn't surfaced in v1 because changing settings remotely without local validation is too easy to break. Mac stays the canonical editor. |
+| **Settings (write)** | Yes (full YAML editor) | **Quick Edits (7 keys)** | iOS exposes a curated `hermes config set <key> <value>` shell-out for `model.default`, `model.provider`, `agent.approval_mode`, `agent.max_turns`, `display.show_cost`, `display.show_reasoning`, `display.streaming`. Other keys stay read-only — Mac is the canonical full-YAML editor. |
 | **Slash commands — author** _(v2.5)_ | Yes (per-project tab + live preview) | **No** | Multi-line markdown editing on a phone keyboard is its own UX problem; iOS gets a read-only browser instead. |
 | **Slash commands — invoke / browse** _(v2.5)_ | Yes (slash menu) | Yes (read-only browser sheet) | — |
 | **Templates — install** | Yes | No | Templates are a content-creation surface; iOS won't get a UI for it in v1. Use Mac. |
@@ -29,7 +29,7 @@ Both clients talk to the same Hermes host with the same paths and the same data.
 | **Tool Gateway (Nous Portal)** | Yes (provider picker + Auxiliary tab + Health surface) | Provider exists in catalog | iOS Settings is read-only, so tool-gateway routing toggles aren't editable. Use Mac. |
 | **Insights / activity charts** | Yes | No | Charts are richer on bigger screens; deferred. |
 | **Terminal (SwiftTerm)** | Mac doesn't have it either | No | Hermes shell mode is CLI-only; neither client wraps it. |
-| **Localization** | 7 languages (de, es, fr, it, ja, pt-BR, zh-Hans) | English only | iOS strings are extracted but no translations contributed in v1. |
+| **Localization** | 7 languages (en, de, es, fr, ja, pt-BR, zh-Hans — verified in `Localizable.xcstrings`) | English only | iOS strings are extracted but no translations contributed in v1. |
 | **Multi-server** | Yes (one window per server) | Yes (sidebar-adaptable Tab root) | — |
 | **Push notifications** | n/a (Mac uses local notifications + the menu bar) | Skeleton present, gated `apnsEnabled = false` | Push sender doesn't exist on Hermes side yet. Capability disabled in target. Flips on simultaneously when both lights are green. |
 | **Sparkle auto-update** | Yes | n/a | iOS uses TestFlight / App Store. |
@@ -63,7 +63,7 @@ Those belong on Mac, where you have a keyboard, real screen, and the full Hermes
 These are gaps without a fundamental reason; they just need engineering time:
 
 - **Cron editor.** Add / remove jobs from the phone. The data model is shared; only the editor sheet is missing.
-- **Scoped Settings editor.** A whitelisted "Quick edits" sheet for the 7 keys most users actually change (`model.default`, `model.provider`, `agent.approval_mode`, `agent.max_turns`, `display.show_cost`, `display.show_reasoning`, `display.streaming`).
+- ~~**Scoped Settings editor.**~~ ✅ Shipped in v2.5 — the **Quick Edits** sheet covers the 7 keys most users actually change (`model.default`, `model.provider`, `agent.approval_mode`, `agent.max_turns`, `display.show_cost`, `display.show_reasoning`, `display.streaming`). Listed here for history; arbitrary-key editing remains future work.
 - **Health summary card.** A reduced version of the Mac Health view — just enough to answer "is the gateway running, is the DB reachable, is the agent crashy?"
 - **Localization.** Translate the strings the Mac app already has; reuse the `.strings` files.
 - **iPad layout pass.** Probably one afternoon's verification.
@@ -80,4 +80,4 @@ These are gaps without a fundamental reason; they just need engineering time:
 
 ---
 
-_Last updated: 2026-04-25 — v2.5._
+_Last updated: 2026-04-25 — v2.5 (audit pass: Settings Quick Edits ship; locale list corrected)._

@@ -80,3 +80,7 @@ If something else is still slow, it's likely Python startup + a working but heav
 - [MCP, Plugins, Webhooks, Tools](MCP-Servers-Plugins-Webhooks-Tools) — the in-app editor for `mcp_servers`.
 - [ACP Subprocess](ACP-Subprocess) — how Scarf talks to `hermes acp`.
 - [Servers & Remote](Servers-and-Remote) — connectivity issues that aren't MCP-related.
+- [ScarfGo Onboarding](ScarfGo-Onboarding) — iOS-specific PATH workarounds (Citadel inlines `$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin` on every command in v2.5+ so pipx-installed tools resolve, but `hermes` sub-tools may still be missing if their PATH isn't covered).
+
+---
+_Last updated: 2026-04-25 — Scarf v2.5.0_
