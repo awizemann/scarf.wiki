@@ -25,6 +25,16 @@ Streams tokens, thoughts, and tool calls live via the [ACP subprocess](ACP-Subpr
 - Resume an old conversation: pick from the session picker; Scarf calls `session/load` or `session/resume` depending on the state.
 - Auto-reconnect — if the subprocess dies, Scarf attempts a `session/resume` to pick up where it left off.
 
+**Resilience** _(v2.5.2+, iOS-at-parity)_. Both Mac and iOS recover automatically when the SSH socket drops, the phone sleeps, or the network changes — Hermes keeps writing to `state.db` on the remote during the outage, and Scarf reattaches via `session/resume` (with `session/load` fallback) on a 5-attempt 1→2→4→8→16 s exponential backoff. After a successful reconnect, `reconcileWithDB` merges any messages the agent persisted while you were offline and a "Resynced N new messages" toast surfaces what changed.
+
+- iOS specifically gains a yellow **Reconnecting (n/5)…** banner during recovery and a red **No network** banner while reachability is unsatisfied (driven by `NWPathMonitor`).
+- iOS observes scene-phase transitions through `ScarfGoCoordinator` so a chat tab that was unmounted while you were on Dashboard still picks up the background → active edge and verifies channel health on resume.
+- Composer drafts persist across force-quit, keyed by `(serverID, sessionID)` in `UserDefaults`; a 7-day janitor at app launch prunes stale slots.
+
+**Pagination** _(v2.5.2+)_. Initial load fetches the most recent 200 messages for a session (500 on the Mac Sessions detail view). Sessions with more on-disk history surface a "Load earlier messages" button at the top of the transcript. Pagination is keyed by message id (monotonic) so streaming-chunk timestamps that collide on the same millisecond never split a page.
+
+**Offline-tolerant snapshots** _(v2.5.2+)_. When a fresh remote `state.db` snapshot pull fails, Scarf falls back to the last cached copy at `~/Library/Caches/scarf/snapshots/<server-id>/state.db` so Dashboard and Sessions stay viewable. The chat history reload path explicitly opts out of this fallback (`forceFresh: true`) — falling back there would silently hide messages the agent streamed during the outage.
+
 **Voice mode controls:** PTT (push-to-talk), TTS playback, STT transcription preferences live in **Settings → Voice**. The chat toolbar exposes the basic toggles.
 
 ## Chat density preferences _(v2.5.1+, Mac)_

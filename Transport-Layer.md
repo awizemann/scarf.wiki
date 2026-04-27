@@ -116,6 +116,10 @@ sqlite3 '/tmp/scarf-snapshot-XYZ.db' "PRAGMA journal_mode=DELETE;"
 
 `.backup` is WAL-safe — it captures a consistent snapshot without blocking writers. The `PRAGMA journal_mode=DELETE` strips WAL mode so the snapshot is self-contained (no `-wal`/`-shm` sidecars). `scp` pulls it to `~/Library/Caches/scarf/snapshots/<id>/state.db`. The remote temp is removed.
 
+#### Snapshot fallback _(v2.5.2+)_
+
+`ServerTransport.cachedSnapshotPath` exposes that local cache path even when the remote is unreachable. `HermesDataService.open()` uses it as a fallback when a fresh `snapshotSQLite` call throws — the data layer surfaces `isUsingStaleSnapshot = true` + `lastSnapshotMtime` so views can render a "Last updated X ago" affordance instead of blanking. The chat-history reload path explicitly opts out via `refresh(forceFresh: true)` because falling back there would silently hide messages the agent streamed during the outage. `LocalTransport.cachedSnapshotPath` returns `nil` (the live DB has no separate cache).
+
 ### Remote watching
 
 3-second polling: the remote runs a one-liner concatenating mtimes for the watched paths, hashed into a signature. When the signature changes, the stream yields `.anyChanged`. Transient connection drops are tolerated.
