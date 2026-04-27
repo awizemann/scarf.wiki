@@ -15,7 +15,7 @@ ScarfGo never asks for your account password. It also never holds an Apple-side 
 
 1. Server details (hostname, user, port, optional nickname)
 2. Choose: generate a new SSH key, or import one you already have
-3. Generate (or paste) the keypair — the private half lives in the iOS Keychain, never iCloud-synced
+3. Generate (or paste) the keypair — the private half lives in the iOS Keychain (device-local by default; opt-in iCloud Keychain sync from System → Security as of v2.5.1)
 4. Show the public key — copy and paste it into `~/.ssh/authorized_keys` on the host
 5. Test connection — ScarfGo SSHes in, looks for the `hermes` binary, saves on success
 
@@ -50,9 +50,10 @@ Either way, the private half is stored in the iOS Keychain with these attributes
 
 - **Service:** `com.scarf.ssh-key`
 - **Account:** `server-key:<UUID>` (one entry per configured server)
-- **Accessibility:** `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`
+- **Accessibility (default):** `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly` + `kSecAttrSynchronizable=false`. Key unreachable while the device is locked, doesn't leave the device, survives passcode changes. Pre-v2.5.1 this was the only mode.
+- **Accessibility (opt-in, v2.5.1+):** `kSecAttrAccessibleAfterFirstUnlock` + `kSecAttrSynchronizable=true`. Toggle from System → Security → "Sync SSH key with iCloud Keychain". The Keychain entry now syncs across signed-in Apple devices, end-to-end encrypted by iCloud Keychain (with Advanced Data Protection enabled, the encryption keys never leave your devices). Adding a second device no longer requires generating a fresh key — install ScarfGo, sign in to the same Apple ID with iCloud Keychain enabled, the same key shows up.
 
-That last attribute means the key is unreachable while the device is locked, doesn't sync to iCloud (so adding the same key to a second device requires re-onboarding), and survives device passcode changes. If you ever delete the app, iOS purges the Keychain group along with it.
+If you ever delete the app, iOS purges its Keychain group; for synced items, iCloud Keychain mirrors the deletion across devices.
 
 ### 4. Show the public key — paste into authorized_keys
 
@@ -140,10 +141,10 @@ Cancelling Face ID or the device passcode prompt no longer drops you back into o
 
 ## Privacy and key handling — quick recap
 
-- **No iCloud sync.** Keys are explicitly marked `ThisDeviceOnly` and excluded from iCloud Keychain.
+- **iCloud sync is opt-in (v2.5.1+).** Default is device-local — keys are marked `ThisDeviceOnly` and excluded from iCloud Keychain unless you enable the System → Security toggle. With it on, the key syncs end-to-end encrypted via iCloud Keychain (Advanced Data Protection makes the encryption keys client-side only).
 - **No cloud accounts.** Scarf has no developer-controlled server. Your iPhone connects directly to your Hermes host over SSH.
 - **No analytics.** ScarfGo doesn't transmit any data to any third party.
-- **One key per device.** Adding a second iPhone means a second `authorized_keys` line. Same convention you'd follow for a new Mac.
+- **One key per device — unless you opt into sync.** Default behavior: adding a second device means a second `authorized_keys` line. With iCloud Keychain sync enabled, the same key appears on every signed-in Apple device with iCloud Keychain on, so a single `authorized_keys` line covers all of them.
 
 Full policy: [Privacy Policy](Privacy-Policy).
 
@@ -156,4 +157,4 @@ Full policy: [Privacy Policy](Privacy-Policy).
 - [Support](Support) — bug reports, feature requests, security disclosures.
 
 ---
-_Last updated: 2026-04-25 — Scarf v2.5.0 (audit pass: corrected PATH-prefix candidate count + `~/.hermes/bin` claim)_
+_Last updated: 2026-04-27 — Scarf v2.5.1 (opt-in iCloud Keychain sync for SSH keys)_
