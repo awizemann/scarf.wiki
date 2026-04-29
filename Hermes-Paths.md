@@ -41,6 +41,7 @@ These are written by Scarf, never by Hermes. Both clients (Mac + iOS) read and w
 | `<project>/.scarf/manifest.json` | Cached `template.json` for templates with a config schema | Drives the post-install Configuration sheet. |
 | `<project>/.scarf/config.json` | Non-secret configuration values | Secrets are `keychain://...` URIs; resolved at use time. |
 | `<project>/.scarf/slash-commands/<name>.md` _(v2.5+)_ | Project-scoped slash commands | See [Slash Commands](Slash-Commands). |
+| `~/.hermes/scarf/nous_models_cache.json` _(v2.5.2+)_ | Cached Nous Portal model list (24h TTL) | Populated by `NousModelCatalogService` from `GET /v1/models`. Survives offline so the picker still has a model list to render. |
 | `<project>/AGENTS.md` (between `<!-- scarf-project:begin -->` markers) | Auto-managed project context block | Idempotent, secret-safe. See [Projects & Profiles](Projects-and-Profiles). |
 
 ## ACP
@@ -73,4 +74,4 @@ ScarfGo can't write to `~/Library/Caches/scarf/...` — it lives in its own iOS 
 Hermes log lines may carry an optional `[session_id]` tag between the level and the logger name. `HermesLogService.parseLine` treats the session tag as an optional capture group, so older untagged lines still parse correctly.
 
 ---
-_Last updated: 2026-04-27 — Scarf v2.5.1 (active_profile awareness via HermesProfileResolver; iOS Keychain optional iCloud sync)_
+_Last updated: 2026-04-29 — Scarf v2.5.2 (Nous live catalog cache path)_

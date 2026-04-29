@@ -160,4 +160,4 @@ Citadel's `SSHClient.connect(...)` handshake costs ~500ms on a warm network. Sca
 See [ScarfGo Onboarding](ScarfGo-Onboarding) for user-side setup and [ScarfCore Package](ScarfCore-Package) for why `KeychainSSHKeyStore` lives in `ScarfIOS` and not `ScarfCore`.
 
 ---
-_Last updated: 2026-04-25 — Scarf v2.5.0 (ScarfCore path refresh + CitadelServerTransport section)_
+_Last updated: 2026-04-29 — Scarf v2.5.2 (snapshot fallback via `cachedSnapshotPath`)_

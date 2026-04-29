@@ -63,7 +63,13 @@ The Mac Dashboard surfaces a yellow banner ("Project-local Hermes home shadowing
 
 **Manage Servers → 🩺 Run Diagnostics** runs **fourteen** checks in one SSH session: connectivity, `sqlite3` presence, read access to `config.yaml` and `state.db`, the effective non-login `$PATH`, etc. Each failure explains itself with a remediation hint. **Copy Full Report** dumps the whole output for bug reports.
 
+**Tri-state probes (v2.5.2+).** Hermes v0.11+ doesn't materialize `config.yaml` until the user changes a setting from defaults — so the diagnostics view was reporting *"12/14 passing"* on healthy fresh installs and confusing users into thinking something was wrong. Probes now distinguish `.pass` / `.fail` / `.skipped`; a missing `config.yaml` emits `SKIP` (Hermes lazy-creates it; only "exists but unreadable" still fails). The summary reads *"12/12 passing (2 optional skipped)"* and the probe titles say *"config.yaml readable (optional)"* so the file's optional nature is obvious at a glance. The pill's tier-2 probe checks `state.db` instead of `config.yaml` for the same reason.
+
 **Pill probe and diagnostics now use the same plumbing** _(v2.5.1+)._ Both go through the shared [`SSHScriptRunner`](Core-Services) (raw `/usr/bin/ssh ... -- /bin/sh -s`, script piped via stdin) instead of the prior split where the pill went through `runProcess`'s argument quoting and the diagnostics view used a local workaround. They no longer disagree about what the remote sees — issue [#44](https://github.com/awizemann/scarf/issues/44).
+
+## Project-shadowed Hermes detection _(v2.5.2+)_
+
+A new `ProjectHermesShadowDetector` in ScarfCore probes each registered project at chat-start for project-local Hermes config (`.hermes/` dir or `hermes.yaml` file) that would shadow the server-level config. When found, the chat surfaces a banner explaining the shadow — a quiet failure mode pre-fix where users didn't realize Hermes prefers project-local config and were debugging server-level changes that weren't actually being used.
 
 ## Adding a project on a remote server _(v2.5.1+)_
 
@@ -86,4 +92,4 @@ See [Keyboard Shortcuts](Keyboard-Shortcuts).
 - [Hermes Paths](Hermes-Paths) for what each remote file is.
 
 ---
-_Last updated: 2026-04-27 — Scarf v2.5.1 (granular degraded-pill popover + unified pill/diagnostics transport + context-aware Add Project)_
+_Last updated: 2026-04-29 — Scarf v2.5.2 (tri-state diagnostics + project-shadowed Hermes detection)_

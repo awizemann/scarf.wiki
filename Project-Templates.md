@@ -26,7 +26,7 @@ Three entry points, all under **Projects → Templates** in the project sidebar'
 
 Every install goes through a preview sheet that lists:
 
-- The exact project directory to be created (you pick the parent folder).
+- The exact project directory to be created (you pick the parent folder). _v2.5.2+:_ on remote server contexts the parent-directory step uses a path-input + Verify sheet (mirroring the Add Project pattern from #54) — the installer writes the project files to the remote host via SFTP rather than to the Mac filesystem.
 - Every file inside the project.
 - Every skill to be namespaced under `~/.hermes/skills/templates/<slug>/`.
 - Every cron job to be registered, always paused on install — you enable each one manually from the Cron sidebar when ready.
@@ -285,4 +285,4 @@ Use `{{PROJECT_DIR}}` in the cron prompt. Hermes doesn't set a CWD for cron runs
 - [Release Notes Index](Release-Notes-Index) — v2.2.0 for the full launch notes.
 
 ---
-_Last updated: 2026-04-25 — Scarf v2.5.0 (schemaVersion 3 — slash commands)_
+_Last updated: 2026-04-29 — Scarf v2.5.2 (remote-aware parent-directory pick on remote server contexts)_
