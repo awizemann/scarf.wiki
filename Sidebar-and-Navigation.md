@@ -16,7 +16,7 @@ Each Scarf window has its **own** `AppCoordinator` — selection in one window d
 
 ## SidebarSection
 
-`SidebarSection` ([`AppCoordinator.swift`](https://github.com/awizemann/scarf/blob/main/scarf/scarf/Navigation/AppCoordinator.swift)) is the source of truth for every sidebar item. Each case has a `rawValue` (display name) and an `icon` (SF Symbol name). **22 cases** grouped into **5 sidebar headers** (the order is hardcoded in `SidebarView.swift`):
+`SidebarSection` ([`AppCoordinator.swift`](https://github.com/awizemann/scarf/blob/main/scarf/scarf/Navigation/AppCoordinator.swift)) is the source of truth for every sidebar item. Each case has a `rawValue` (display name) and an `icon` (SF Symbol name). **24 cases** grouped into **5 sidebar headers** (the order is hardcoded in `SidebarView.swift`). Two new items in v2.6: **Curator** (under Interact) and **Kanban** (under Manage), both capability-gated on Hermes v0.12 and hidden on older hosts.
 
 ### Monitor (4)
 
@@ -35,13 +35,16 @@ Each Scarf window has its **own** `AppCoordinator` — selection in one window d
 
 Projects has its own header — not a Manage sub-item — because per-project work (Dashboard / Sessions / Site / Slash Commands tabs, template install) is a top-level workflow surface in v2.5.
 
-### Interact (3)
+### Interact (4)
 
 | Section | Icon |
 |---|---|
 | Chat | `text.bubble` |
 | Memory | `brain` |
+| Curator | `wand.and.stars` |
 | Skills | `lightbulb` |
+
+**Curator** (v2.6, Hermes v0.12+ only) wraps `hermes curator` — status panel, run / pause / resume, three leaderboards (least-recently-active / most-active / least-active), inline pin toggle, restore-archived sheet, last-run REPORT.md inline. Capability-gated on `HermesCapabilities.hasCurator` so the row disappears entirely on pre-v0.12 hosts.
 
 ### Configure (7)
 
@@ -55,17 +58,20 @@ Projects has its own header — not a Manage sub-item — because per-project wo
 | Webhooks | `arrow.up.right.square` |
 | Profiles | `person.2.crop.square.stack` |
 
-### Manage (7)
+### Manage (8)
 
 | Section | Icon |
 |---|---|
 | Tools | `wrench.and.screwdriver` |
 | MCP Servers | `puzzlepiece.extension` |
 | Messaging Gateway | `antenna.radiowaves.left.and.right` |
+| Kanban | `rectangle.stack` |
 | Cron | `clock.arrow.2.circlepath` |
 | Health | `stethoscope` |
 | Logs | `doc.text` |
 | Settings | `gearshape` |
+
+**Kanban** (v2.6, Hermes v0.12+ only) is a read-only view over `hermes kanban list --json` — paginated table filtered by status, status badges, meta chips (id / assignee / workspace / skills), 5s polling while foregrounded. Capability-gated on `HermesCapabilities.hasKanban`; the create / claim / dispatch UI is deferred until upstream stabilizes the multi-profile collab layer (which was reverted in v0.12).
 
 The Gateway item's `displayName` is **"Messaging Gateway"** — disambiguates from the v2.3 Tool Gateway (Nous Portal subscription routing) which is a Health-tab surface, not its own sidebar item. The enum case is still `.gateway` and the persisted state file path (`~/.hermes/gateway_state.json`) is unchanged.
 

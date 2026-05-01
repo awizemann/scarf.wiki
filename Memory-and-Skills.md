@@ -28,6 +28,18 @@ Browse and manage Hermes skills:
 
 Operations are wrappers around the `hermes skills` CLI invoked via `context.runHermes(...)`, so they work identically against local and remote servers.
 
+### v2.6 additions _(Hermes v0.12+)_
+
+All four are gated on `HermesCapabilities.hasCurator` / `hasSkillURLInstall` so a v0.11 host sees the v2.5 surface unchanged.
+
+- **Autonomous Curator (Mac sidebar + iOS panel).** `hermes curator` self-prunes / -consolidates the skill library on a 7-day cycle. Reports land at `~/.hermes/logs/curator/run.json` + `REPORT.md`; the run path is resolved at runtime from the `last_report_path` field on `~/.hermes/skills/.curator_state`. Mac gets a dedicated **Curator** sidebar item under Interact (between Memory and Skills); iOS gets a Curator nav row under System with **Run Now / Pause / Resume** actions and inline pin toggles. Status panel shows enabled/paused/disabled badge, last-run timestamp, last summary, run count, scheduling cadence (interval / stale-after / archive-after). Three leaderboards (least-recently-active / most-active / least-active) with activity / use / view / patch counters. **Restore archived** sheet calls `hermes curator restore <name>`. Last-run REPORT.md renders inline in mono.
+- **`auxiliary.curator` aux task.** Curator's review fork can run on a separate model from the main agent. New row in Settings → Auxiliary, gated on `hasCuratorAux`. Hermes removed `auxiliary.flush_memories` entirely in v0.12, so Scarf hides that row on v0.12 hosts (inverse gate via `hasFlushMemoriesAux`). The Tool Gateway health view in HealthView lost the flushMemories-routes-through-Nous row and gained a curator row to match.
+- **Skills v0.12 surface.**
+  - **Direct-URL install** via `hermes skills install <https-url>` — Mac SkillsView gains an "Install from URL…" toolbar button opening a sheet with URL field plus optional `--category` / `--name` overrides.
+  - **Reload** via `hermes skills audit` — toolbar button next to install on Mac. Equivalent to the `/reload-skills` slash command for non-ACP contexts.
+  - **Enabled / disabled state** — `skills.disabled` in config.yaml is read at scan time; disabled skills render strikethrough + an "OFF" pill on Mac and iOS rows. iOS detail view explains the state in plain text. The disable-toggle write path is deferred to v2.7 — Hermes only exposes `hermes skills config` as an interactive verb today, and we'd rather read accurately than risk clobbering a half-tested write.
+  - **Curator pin badge.** Pinned skills are protected from auto-archive and rewrites. Pin state is read from `~/.hermes/skills/.curator_state` and surfaced as a pin glyph on each row across Mac sidebar and iOS list, plus an explanatory chip on iOS detail view.
+
 ### v2.5 additions
 
 - **SKILL.md frontmatter chips.** Hermes v0.11 SKILL.md files carry richer YAML frontmatter (`allowed_tools`, `related_skills`, `dependencies`). Scarf parses it on both platforms and renders chip rows in the skill detail view. Old skills without these fields stay nil and the rows hide themselves.
@@ -42,4 +54,4 @@ Operations are wrappers around the `hermes skills` CLI invoked via `context.runH
 - [Settings — Memory tab](Gateway-Cron-Health-Logs) for `memory_enabled`, `memory_char_limit`, `memory_provider`.
 
 ---
-_Last updated: 2026-04-25 — Scarf v2.5.0 (memory reset, frontmatter chips, "What's New" pill, design-md/spotify prereqs)_
+_Last updated: 2026-05-01 — Scarf v2.6.0 (autonomous Curator, auxiliary.curator aux task, Skills v0.12 surface — URL install / reload / OFF pill / curator pin badge)_
