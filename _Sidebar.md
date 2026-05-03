@@ -17,6 +17,8 @@
 - [Memory & Skills](Memory-and-Skills)
 - [Projects & Profiles](Projects-and-Profiles)
 - [Project Templates](Project-Templates)
+- [Template Catalog](Template-Catalog)
+- [Template Ideas](Template-Ideas)
 - [Platforms / Personalities / Quick Commands](Platforms-Personalities-QuickCommands)
 - [Servers & Remote](Servers-and-Remote)
 - [MCP, Plugins, Webhooks, Tools](MCP-Servers-Plugins-Webhooks-Tools)
@@ -37,6 +39,7 @@
 - [Adding a Feature Module](Adding-a-Feature-Module)
 - [Adding a Service](Adding-a-Service)
 - [Testing](Testing)
+- [Test Harness](Test-Harness)
 - [Release Process](Release-Process)
 
 **Reference**
