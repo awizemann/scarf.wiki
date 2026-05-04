@@ -76,6 +76,10 @@ In v2.5 most service code moved out of the Mac target into the shared **ScarfCor
 
 See [ScarfCore Package](ScarfCore-Package) for the package architecture and how to add a new shared service.
 
+## Performance instrumentation (ScarfMon, v2.7+)
+
+A separate harness lives at [`ScarfCore/Diagnostics/`](https://github.com/awizemann/scarf/tree/main/scarf/Packages/ScarfCore/Sources/ScarfCore/Diagnostics) — `ScarfMon.measure` / `measureAsync` / `event` wrap hot call sites in the chat path, transport, SQLite backend, and disk I/O. Three modes (`off`, `signpostOnly` (default), `full`) controlled from the in-app Diagnostics → Performance panel; the default is effectively free outside an Instruments session. See [Performance Monitoring](Performance-Monitoring) for the full reference, including the user capture recipe and the developer guide for adding new measure points.
+
 ## Patterns shared across the layer
 
 - **`ServerContext` parameterizes all I/O.** Services receive the context at init; routing local vs. SSH happens through `context.transport`. See [Transport Layer](Transport-Layer).

@@ -18,6 +18,7 @@ A native macOS companion app for the [Hermes AI agent](https://github.com/hermes
 - **[Slash Commands](Slash-Commands)** — author project-scoped slash commands (v2.5+)
 - **[Design System](Design-System)** — ScarfColor / ScarfFont / components reference
 - [Architecture Overview](Architecture-Overview) — MVVM-F, services, transport, ScarfCore
+- [Performance Monitoring](Performance-Monitoring) — ScarfMon: opt-in perf instrumentation, how to capture a baseline
 - [Servers & Remote](Servers-and-Remote) — adding remote Hermes hosts over SSH
 - [Localization](Localization) — supported languages + how to contribute a new one
 - [Release Notes Index](Release-Notes-Index) — every version's notes
