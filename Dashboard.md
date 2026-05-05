@@ -19,6 +19,10 @@ A scrolling stack of cards, refreshed automatically when `~/.hermes/state.db`, `
 
 Local windows watch `~/.hermes/` with FSEvents (`DispatchSourceFileSystemObject`). Remote windows poll mtimes every 3 seconds over the SSH ControlMaster. Either way, the Dashboard updates without needing a manual refresh — open it on a second monitor and watch sessions tick by as Hermes works.
 
+### Project dashboards (v2.7+)
+
+Per-project dashboards (the **Projects** sidebar item, separate from this system Dashboard) refresh on a project-wide watch: any change anywhere under `<project>/.scarf/` triggers a reload, not just `dashboard.json` itself. So a `markdown_file` widget pointing at `reports/weekly.md` (placed under `.scarf/reports/`) refreshes automatically when the cron job rewrites it. The same coverage applies on remote SSH-attached projects via 3-second mtime polling on each project's `.scarf/` directory. _Limitation:_ in-place appends to an existing file (`>> file.log`) don't tick the watcher — write atomically (write-temp + rename) or `touch dashboard.json` after each cron run.
+
 ## Status pill in the toolbar
 
 Every Scarf window has a connection pill in the toolbar showing the bound server and its state:
@@ -49,4 +53,4 @@ A **Switch server** button in the iOS Dashboard's top-right corner (added v2.5) 
 - [ScarfGo](ScarfGo) for the iOS Dashboard tour.
 
 ---
-_Last updated: 2026-04-25 — Scarf v2.5.0 (added iOS Dashboard cross-reference + Switch server button)_
+_Last updated: 2026-05-04 — Scarf v2.7 (project-wide auto-refresh on `.scarf/` directory)_

@@ -184,6 +184,16 @@ Templates can ship project-scoped slash commands by listing each name in `conten
 
 `schemaVersion` bumps to **3** only when a bundle ships slash commands. v1 and v2 bundles continue to install identically (the installer accepts schemaVersion 1, 2, and 3). See [Slash Commands](Slash-Commands) for the file format and substitution rules.
 
+### v2.7 widget vocabulary expansion (no schema bump)
+
+Scarf v2.7 added five new widget types — `markdown_file`, `log_tail`, `cron_status`, `image`, `status_grid` — plus a `sparkline` field on `stat` and a typed status enum on `list` items. **None of these require a `schemaVersion` bump.** They're additive within `dashboard.json` itself, so:
+
+- v1, v2, v3 bundles that use only the original 7 widget types keep working byte-identically on v2.7+.
+- Bundles that adopt new widget types still validate against the existing manifest schema — only the catalog validator's vocabulary list ([`tools/widget-schema.json`](https://github.com/awizemann/scarf/blob/main/tools/widget-schema.json)) was extended.
+- A v2.7-authored dashboard installed into a pre-v2.7 Scarf renders unknown widgets as a clearly-labeled error card (not a crash), so forward-incompatibility degrades gracefully.
+
+See [Projects](Projects-and-Profiles) for the full widget catalog and the typed status badge synonyms.
+
 ### `AGENTS.md` contract
 
 `AGENTS.md` is the single source of truth for what the project does and how to operate it. It must:
@@ -285,4 +295,4 @@ Use `{{PROJECT_DIR}}` in the cron prompt. Hermes doesn't set a CWD for cron runs
 - [Release Notes Index](Release-Notes-Index) — v2.2.0 for the full launch notes.
 
 ---
-_Last updated: 2026-04-29 — Scarf v2.5.2 (remote-aware parent-directory pick on remote server contexts)_
+_Last updated: 2026-05-04 — Scarf v2.7 (5 new widget types; no manifest schema bump required)_

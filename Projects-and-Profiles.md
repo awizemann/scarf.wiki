@@ -6,17 +6,26 @@ Two distinct concepts in adjacent sidebar items. **Projects** are agent-generate
 
 A project is any directory you tell Scarf about — typically a code repo, but anything works. Each project gets a custom dashboard composed of widgets defined in `<project>/.scarf/dashboard.json`.
 
-**Widget types** (from [`ProjectDashboard.swift`](https://github.com/awizemann/scarf/blob/main/scarf/scarf/Core/Models/ProjectDashboard.swift)):
+**Widget types** (canonical vocabulary lives at [`tools/widget-schema.json`](https://github.com/awizemann/scarf/blob/main/tools/widget-schema.json); each type maps to a Swift view under [`scarf/scarf/Features/Projects/Views/Widgets/`](https://github.com/awizemann/scarf/tree/main/scarf/scarf/Features/Projects/Views/Widgets)):
 
-| Type | Purpose |
-|---|---|
-| `stat` | Single metric: value + label + optional icon and color. |
-| `progress` | Progress bar with label. |
-| `text` | Markdown / plain text block. |
-| `table` | Columns + rows. |
-| `chart` | Line / bar / area / pie with `ChartSeries[]` of `ChartDataPoint{x, y}`. |
-| `list` | Bulleted list with optional status badges. |
-| `webview` | Embedded web view (URL + height). |
+| Type | Since | Purpose |
+|---|---|---|
+| `stat` | v2.2 | Single metric: value + label + optional icon, color, and inline `sparkline: [Number]` trend (v2.7+). |
+| `progress` | v2.2 | Progress bar with label (0.0..1.0). |
+| `text` | v2.2 | Inline markdown / plain text block. |
+| `table` | v2.2 | Columns + rows of strings. |
+| `chart` | v2.2 | Line / bar / area / pie with `ChartSeries[]` of `ChartDataPoint{x, y}`. |
+| `list` | v2.2 | Bulleted list with optional **typed** status badges per item — see Status badges below. |
+| `webview` | v2.2 | Embedded web view (URL + height). Including any webview also exposes a Site tab. |
+| `markdown_file` | v2.7 | Renders a markdown file from `<project>/<path>`. Refreshes when any file under `.scarf/` changes. |
+| `log_tail` | v2.7 | Tails the last `lines` of a file (default 20), monospaced; ANSI codes stripped. |
+| `cron_status` | v2.7 | Last run / next run / state for a Hermes cron job by `jobId`, plus a small log tail. |
+| `image` | v2.7 | Local image (`path` relative to project root) or remote `url`. |
+| `status_grid` | v2.7 | Compact NxM grid of colored cells, one per service / item. Reuses the typed status enum. |
+
+**Status badges (typed in v2.7):** `list` items and `status_grid` cells accept a `status` field that maps to a colored badge. Canonical values are `success`, `warning`, `danger`, `info`, `pending`, `done`, `neutral`. Common synonyms also work (`ok` / `up` → success, `down` / `error` / `failed` → danger, `active` → info, `complete` → done). Unknown strings render as plain text — old dashboards that used ad-hoc statuses keep working byte-identically.
+
+**Auto-refresh (v2.7):** Scarf watches each project's entire `<project>/.scarf/` directory, not just `dashboard.json`. So when a cron job atomically writes `<project>/.scarf/reports/uptime.md` (write-temp + rename), the `markdown_file` widget pointing at it refreshes automatically. _Limitation:_ in-place appends to an existing file (`>> file.log`) don't tick the watcher — the cron job should write atomically, or `touch dashboard.json` after each run to force a refresh. Remote (SSH-attached) projects share the same coverage via 3-second mtime polling.
 
 **The Hermes pattern:** ask your agent to build and maintain the dashboard for you. "Update `.scarf/dashboard.json` to show test pass rate, lines of code, and the open PR list." Scarf renders the result; the agent maintains it.
 
@@ -58,4 +67,4 @@ Remote SSH contexts don't yet auto-resolve `active_profile` — `HermesPathSet.d
 - [Settings](Gateway-Cron-Health-Logs) — exposes "Backup & Restore" buttons (`hermes backup` / `hermes import`) at the profile level.
 
 ---
-_Last updated: 2026-04-29 — Scarf v2.5.2 (remote-aware profile import/export sheets)_
+_Last updated: 2026-05-04 — Scarf v2.7 (project-wide auto-refresh, 5 new widget types, typed status enum)_
