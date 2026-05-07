@@ -39,6 +39,14 @@ xcodebuild -project scarf/scarf.xcodeproj -scheme scarf \
   -arch arm64 -arch x86_64 ONLY_ACTIVE_ARCH=NO build
 ```
 
+#### Without an Apple Developer account
+
+`scripts/local-build.sh` (added in v2.7.1) wraps an unsigned single-arch Debug build for contributors who don't have a signing certificate. It detects arm64 / x86_64, verifies xcode-select / xcrun / xcodebuild are present, probes the Metal toolchain (offers an interactive install on a TTY, errors cleanly on CI), resolves Swift packages, and builds with `CODE_SIGNING_ALLOWED=NO`. Optional one-touch `ditto` to `/Applications/scarf.app` on explicit y/N. See [`BUILDING.md`](https://github.com/awizemann/scarf/blob/main/BUILDING.md) in the repo for the full prerequisites list.
+
+```bash
+./scripts/local-build.sh
+```
+
 ### iOS scheme (`scarf mobile`)
 
 Debug build for the simulator (no physical device needed):
