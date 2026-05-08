@@ -192,7 +192,15 @@ Scarf v2.7 added five new widget types — `markdown_file`, `log_tail`, `cron_st
 - Bundles that adopt new widget types still validate against the existing manifest schema — only the catalog validator's vocabulary list ([`tools/widget-schema.json`](https://github.com/awizemann/scarf/blob/main/tools/widget-schema.json)) was extended.
 - A v2.7-authored dashboard installed into a pre-v2.7 Scarf renders unknown widgets as a clearly-labeled error card (not a crash), so forward-incompatibility degrades gracefully.
 
-See [Projects](Projects-and-Profiles) for the full widget catalog and the typed status badge synonyms.
+### v2.7.5 — `kanban_summary` widget + new `kanbanTenant` manifest field
+
+v2.7.5 adds a sixth additive widget kind — **`kanban_summary`** — and a new optional `kanbanTenant` field on the manifest. Same forward-compatibility rules apply:
+
+- **`kanban_summary`** renders the top three `running` / `blocked` / `todo` tasks for the current project's tenant by priority, plus a glance footer (`"12 todo · 3 running · 5 blocked"`) sourced from `hermes kanban stats`. Polls every 10s while the dashboard is foregrounded. Drop `{ kind: kanban_summary, max_rows: 3 }` into a dashboard.json section to include it. Catalog validator ([`tools/build-catalog.py`](https://github.com/awizemann/scarf/blob/main/tools/build-catalog.py)) and site renderer ([`site/widgets.js`](https://github.com/awizemann/scarf/blob/main/site/widgets.js)) recognize it; bundles using it keep validating against the existing schema.
+- **`kanbanTenant`** is a Scarf-minted `scarf:<slug>` string written to `<project>/.scarf/manifest.json` on first kanban interaction inside a project, so per-project boards filter by it automatically. **Templates do not ship `kanbanTenant`** — it's user-machine-scoped state. The exporter strips it out of bundles so two installs of the same template don't collide on tenants. Catalog validator skips the field entirely.
+- The widget is **only useful when Hermes ≥ v0.12** (the `kanban` CLI surface). On a pre-v0.12 host, `KanbanSummaryWidgetView` renders its empty/error state and the rest of the dashboard keeps working.
+
+See [Projects](Projects-and-Profiles) for the full widget catalog, the per-project Kanban board surface, and the typed status badge synonyms.
 
 ### `AGENTS.md` contract
 
@@ -295,4 +303,4 @@ Use `{{PROJECT_DIR}}` in the cron prompt. Hermes doesn't set a CWD for cron runs
 - [Release Notes Index](Release-Notes-Index) — v2.2.0 for the full launch notes.
 
 ---
-_Last updated: 2026-05-04 — Scarf v2.7 (5 new widget types; no manifest schema bump required)_
+_Last updated: 2026-05-08 — Scarf v2.7.5 (`kanban_summary` widget + per-project `kanbanTenant` manifest field; templates never ship the tenant — exporter strips it)_

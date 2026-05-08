@@ -16,9 +16,9 @@ Each Scarf window has its **own** `AppCoordinator` — selection in one window d
 
 ## SidebarSection
 
-`SidebarSection` ([`AppCoordinator.swift`](https://github.com/awizemann/scarf/blob/main/scarf/scarf/Navigation/AppCoordinator.swift)) is the source of truth for every sidebar item. Each case has a `rawValue` (display name) and an `icon` (SF Symbol name). **24 cases** grouped into **5 sidebar headers** (the order is hardcoded in `SidebarView.swift`). Two new items in v2.6: **Curator** (under Interact) and **Kanban** (under Manage), both capability-gated on Hermes v0.12 and hidden on older hosts.
+`SidebarSection` ([`AppCoordinator.swift`](https://github.com/awizemann/scarf/blob/main/scarf/scarf/Navigation/AppCoordinator.swift)) is the source of truth for every sidebar item. Each case has a `rawValue` (display name) and an `icon` (SF Symbol name). **24 cases** grouped into **5 sidebar headers** (the order is hardcoded in `SidebarView.swift`). v2.6 introduced two capability-gated items: **Curator** (under Interact) and **Kanban**. v2.7.5 **moved Kanban from Manage → Monitor** to reflect that the board surfaces runtime work-in-progress, not configuration — it now sits at the bottom of the Monitor group alongside Dashboard / Insights / Sessions / Activity.
 
-### Monitor (4)
+### Monitor (5 — Hermes v0.12+ shows Kanban)
 
 | Section | Icon |
 |---|---|
@@ -26,6 +26,7 @@ Each Scarf window has its **own** `AppCoordinator` — selection in one window d
 | Insights | `chart.bar` |
 | Sessions | `bubble.left.and.bubble.right` |
 | Activity | `bolt.horizontal` |
+| Kanban (v0.12+) | `rectangle.split.3x1` |
 
 ### Projects (1)
 
@@ -58,20 +59,19 @@ Projects has its own header — not a Manage sub-item — because per-project wo
 | Webhooks | `arrow.up.right.square` |
 | Profiles | `person.2.crop.square.stack` |
 
-### Manage (8)
+### Manage (7)
 
 | Section | Icon |
 |---|---|
 | Tools | `wrench.and.screwdriver` |
 | MCP Servers | `puzzlepiece.extension` |
 | Messaging Gateway | `antenna.radiowaves.left.and.right` |
-| Kanban | `rectangle.stack` |
 | Cron | `clock.arrow.2.circlepath` |
 | Health | `stethoscope` |
 | Logs | `doc.text` |
 | Settings | `gearshape` |
 
-**Kanban** (v2.6, Hermes v0.12+ only) is a read-only view over `hermes kanban list --json` — paginated table filtered by status, status badges, meta chips (id / assignee / workspace / skills), 5s polling while foregrounded. Capability-gated on `HermesCapabilities.hasKanban`; the create / claim / dispatch UI is deferred until upstream stabilizes the multi-profile collab layer (which was reverted in v0.12).
+**Kanban** (v2.6 introduced read-only; v2.7.5 lifted to full read/write) is the Mac board view over `hermes kanban`. Capability-gated on `HermesCapabilities.hasKanban` — pre-v0.12 hosts hide the row entirely. v2.7.5 ships a `Board | List` toggle: the **Board** mode renders a five-column drag-and-drop layout (Triage / Up Next / Running / Blocked / Done; archived hides behind a header toggle) with optimistic-merge state, a side-pane inspector (Comments / Events / Runs / Log tabs), inline assignee picker, health banners for unassigned + last-failed-run states, and a New Task sheet that defaults assignee to the active local profile and auto-fires `kanban dispatch` after create. The **List** mode preserves the v2.6 read-only flat table for narrow windows and accessibility. Drag-drop maps to verbs through a pure `KanbanService.plan(for:)` transition planner: `(.upNext, .running) → [.dispatch]`, `(.blocked, .running) → [.unblock, .dispatch]`, etc. — `dispatch` (not `claim`) is the right verb for a GUI client because Scarf doesn't host workers; the gateway-running dispatcher does. See [Architecture Overview](Architecture-Overview) for the tenant-as-project-key strategy and [Hermes Version Compatibility](Hermes-Version-Compatibility) for the version gate.
 
 The Gateway item's `displayName` is **"Messaging Gateway"** — disambiguates from the v2.3 Tool Gateway (Nous Portal subscription routing) which is a Health-tab surface, not its own sidebar item. The enum case is still `.gateway` and the persisted state file path (`~/.hermes/gateway_state.json`) is unchanged.
 
@@ -81,9 +81,9 @@ The Gateway item's `displayName` is **"Messaging Gateway"** — disambiguates fr
 
 ```swift
 List(selection: $coordinator.selectedSection) {
-    Section("Monitor")   { … }
     Section("Projects")  { … }
-    Section("Interact")  { … }
+    Section("Monitor")   { …, kanban (v0.12+) }
+    Section("Interact")  { …, curator (v0.12+) }
     Section("Configure") { … }
     Section("Manage")    { … }
 }
