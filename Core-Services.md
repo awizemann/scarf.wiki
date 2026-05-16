@@ -18,6 +18,12 @@ In v2.5 most service code moved out of the Mac target into the shared **ScarfCor
 | [`ProjectDashboardService`](https://github.com/awizemann/scarf/blob/main/scarf/scarf/Core/Services/ProjectDashboardService.swift) | `Sendable struct` | ~71 | Loads/saves the project registry and per-project `.scarf/dashboard.json`. |
 | [`UpdaterService`](https://github.com/awizemann/scarf/blob/main/scarf/scarf/Core/Services/UpdaterService.swift) | `@MainActor @Observable` | ~41 | Thin Sparkle wrapper exposing the auto-check toggle, last-check date, and a "check now" trigger. |
 
+## v2.9.0 additions (Hermes Proxy)
+
+| Service | Isolation | Purpose |
+|---|---|---|
+| [`HermesProxyService`](https://github.com/awizemann/scarf/blob/main/scarf/scarf/Core/Services/HermesProxyService.swift) | `@MainActor @Observable` (Mac target) | Owns the long-running `hermes proxy start --provider <p> --host 127.0.0.1 --port 8645` child process for the new Configure → Hermes Proxy sidebar. Drains stderr through a readability handler into a 200-line capped log buffer (cap chosen so a misbehaving proxy can't drive memory growth); advertises `isRunning`, `endpoint: URL?`, `routedProvider: String?`, `lastError: String?` reactively so the view binds without re-publishing fields from a separate VM. Process spawn uses `HermesFileService.enrichedEnvironment()` so PATH inheritance works when Scarf was launched from Finder. **Local-only in v2.9** — SSH-deployed hosts would need port-forward wiring on top of starting the child; the panel renders an explanatory notice on non-local contexts instead of broken controls. Static defaults `defaultPort = 8645` and `defaultHost = "127.0.0.1"` mirror `hermes_cli/proxy/server.py`. The `nonisolated func listAvailableProviders() async -> [String]` helper probes `hermes proxy providers` for the adapter list (currently nous-only in v0.14; auto-refreshes when more land). Capability-gated on `HermesCapabilities.hasHermesProxy` (>= v0.14.0); the sidebar entry stays hidden on pre-v0.14 hosts. |
+
 ## v2.7.5 additions (Kanban v3)
 
 | Service | Isolation | Purpose |

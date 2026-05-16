@@ -16,7 +16,7 @@ Each Scarf window has its **own** `AppCoordinator` — selection in one window d
 
 ## SidebarSection
 
-`SidebarSection` ([`AppCoordinator.swift`](https://github.com/awizemann/scarf/blob/main/scarf/scarf/Navigation/AppCoordinator.swift)) is the source of truth for every sidebar item. Each case has a `rawValue` (display name) and an `icon` (SF Symbol name). **24 cases** grouped into **5 sidebar headers** (the order is hardcoded in `SidebarView.swift`). v2.6 introduced two capability-gated items: **Curator** (under Interact) and **Kanban**. v2.7.5 **moved Kanban from Manage → Monitor** to reflect that the board surfaces runtime work-in-progress, not configuration — it now sits at the bottom of the Monitor group alongside Dashboard / Insights / Sessions / Activity.
+`SidebarSection` ([`AppCoordinator.swift`](https://github.com/awizemann/scarf/blob/main/scarf/scarf/Navigation/AppCoordinator.swift)) is the source of truth for every sidebar item. Each case has a `rawValue` (display name) and an `icon` (SF Symbol name). **25 cases** grouped into **5 sidebar headers** (the order is hardcoded in `SidebarView.swift`). v2.6 introduced two capability-gated items: **Curator** (under Interact) and **Kanban**. v2.7.5 **moved Kanban from Manage → Monitor** to reflect that the board surfaces runtime work-in-progress, not configuration — it now sits at the bottom of the Monitor group alongside Dashboard / Insights / Sessions / Activity. v2.9 adds **Hermes Proxy** under Configure on Hermes v0.14+ — wraps the `hermes proxy start` OpenAI-compatible local server (default `http://127.0.0.1:8645/v1`) so Codex / Aider / Cline / VS Code Continue can talk to a Hermes-managed subscription. See [Hermes Proxy](Hermes-Proxy) for the full surface.
 
 ### Monitor (5 — Hermes v0.12+ shows Kanban)
 
@@ -47,7 +47,7 @@ Projects has its own header — not a Manage sub-item — because per-project wo
 
 **Curator** (v2.6, Hermes v0.12+ only) wraps `hermes curator` — status panel, run / pause / resume, three leaderboards (least-recently-active / most-active / least-active), inline pin toggle, restore-archived sheet, last-run REPORT.md inline. Capability-gated on `HermesCapabilities.hasCurator` so the row disappears entirely on pre-v0.12 hosts.
 
-### Configure (7)
+### Configure (7 — Hermes v0.13+ shows Models, v0.14+ shows Hermes Proxy)
 
 | Section | Icon |
 |---|---|
@@ -58,6 +58,10 @@ Projects has its own header — not a Manage sub-item — because per-project wo
 | Plugins | `app.badge.checkmark` |
 | Webhooks | `arrow.up.right.square` |
 | Profiles | `person.2.crop.square.stack` |
+| Models (v0.13+) | `cpu` |
+| Hermes Proxy (v0.14+) | `shippingbox.and.arrow.backward` |
+
+**Models** is the user-facing surface for per-project model presets + the mid-chat switcher (capability-gated on `hasACPSetSessionModel` from v0.13). **Hermes Proxy** wraps `hermes proxy start` — local OpenAI-compatible server that attaches your OAuth-authenticated upstream credentials so third-party tools (Codex CLI, Aider, Cline, VS Code Continue) can hit your Hermes-managed subscription (capability-gated on `hasHermesProxy` from v0.14; local-server only in v2.9).
 
 ### Manage (7)
 
