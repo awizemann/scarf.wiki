@@ -77,6 +77,15 @@ Projects has its own header — not a Manage sub-item — because per-project wo
 
 **Kanban** (v2.6 introduced read-only; v2.7.5 lifted to full read/write) is the Mac board view over `hermes kanban`. Capability-gated on `HermesCapabilities.hasKanban` — pre-v0.12 hosts hide the row entirely. v2.7.5 ships a `Board | List` toggle: the **Board** mode renders a five-column drag-and-drop layout (Triage / Up Next / Running / Blocked / Done; archived hides behind a header toggle) with optimistic-merge state, a side-pane inspector (Comments / Events / Runs / Log tabs), inline assignee picker, health banners for unassigned + last-failed-run states, and a New Task sheet that defaults assignee to the active local profile and auto-fires `kanban dispatch` after create. The **List** mode preserves the v2.6 read-only flat table for narrow windows and accessibility. Drag-drop maps to verbs through a pure `KanbanService.plan(for:)` transition planner: `(.upNext, .running) → [.dispatch]`, `(.blocked, .running) → [.unblock, .dispatch]`, etc. — `dispatch` (not `claim`) is the right verb for a GUI client because Scarf doesn't host workers; the gateway-running dispatcher does. See [Architecture Overview](Architecture-Overview) for the tenant-as-project-key strategy and [Hermes Version Compatibility](Hermes-Version-Compatibility) for the version gate.
 
+**Kanban v0.15 maturation wave** _(v2.9.5+, Hermes v0.15+, gated on `hasKanbanV015` / `hasKanbanSessionFilter`)_:
+
+- **Server-side sort** — a sort picker on the board header drives `--sort` (priority / created / status / assignee / title / updated) so ordering matches the dispatcher's actual run order without a client-side ordering sidecar.
+- **New lifecycle card actions** — **Promote** (`todo` / `blocked` → `ready`), **Schedule / Park**, and **Delete-permanently** (hard-delete an archived task via `archive --rm`) as card context actions.
+- **Two new columns** — **Scheduled** (parked tasks) and **Review** (post-work verification); both collapse when empty, matching the existing Triage / Archived collapse behavior.
+- **Worktree + model surfacing** — per-task git worktree `--branch` on create; the inspector shows a task's branch and its (read-only) `model_override`.
+- **Precise chat-scoped board** — when opened from a chat, the board now filters by the originating ACP `session_id` (stamped automatically by Hermes), replacing the old tenant + time-window approximation. A **"This chat ⇄ All tasks"** scope toggle widens the view, and the scope pill renders even for global chats with no project tenant.
+- **Multi-board plumbing** — `--board` is wired through `KanbanService`; a board-switcher UI and the `swarm` create-sheet are follow-ups.
+
 The Gateway item's `displayName` is **"Messaging Gateway"** — disambiguates from the v2.3 Tool Gateway (Nous Portal subscription routing) which is a Health-tab surface, not its own sidebar item. The enum case is still `.gateway` and the persisted state file path (`~/.hermes/gateway_state.json`) is unchanged.
 
 ## SidebarView

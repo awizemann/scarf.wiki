@@ -28,6 +28,10 @@ Browse and manage Hermes skills:
 
 Operations are wrappers around the `hermes skills` CLI invoked via `context.runHermes(...)`, so they work identically against local and remote servers.
 
+### v2.9.5 additions _(Hermes v0.15+)_
+
+- **Skill bundles (read-only Bundles tab).** Hermes v0.15 introduces *skill bundles* — named groups of skills declared in `~/.hermes/skill-bundles/*.yaml`, each loadable in a single turn via one `/<bundle-name>` slash command. SkillsView gains a read-only **Bundles** tab listing each bundle's name, its instruction text, and its member skills. Gated on `HermesCapabilities.hasSkillBundles` so a pre-v0.15 host doesn't see the tab. Read-only in v2.9.5 — authoring / editing bundles from the UI is a follow-up.
+
 ### v2.6 additions _(Hermes v0.12+)_
 
 All four are gated on `HermesCapabilities.hasCurator` / `hasSkillURLInstall` so a v0.11 host sees the v2.5 surface unchanged.
@@ -54,4 +58,4 @@ All four are gated on `HermesCapabilities.hasCurator` / `hasSkillURLInstall` so 
 - [Settings — Memory tab](Gateway-Cron-Health-Logs) for `memory_enabled`, `memory_char_limit`, `memory_provider`.
 
 ---
-_Last updated: 2026-05-01 — Scarf v2.6.0 (autonomous Curator, auxiliary.curator aux task, Skills v0.12 surface — URL install / reload / OFF pill / curator pin badge)_
+_Last updated: 2026-05-28 — Scarf v2.9.5 (read-only skill Bundles tab over `~/.hermes/skill-bundles/*.yaml`)_

@@ -49,6 +49,14 @@ Component-level status and diagnostics. Mirrors `hermes status` and `hermes doct
 - **Run Dump** — captures `hermes dump` output inline.
 - **Share Debug Report** — uploads a structured report to Nous support, with a confirmation dialog before sending.
 
+### Supply-chain audit _(v2.9.5+, Hermes v0.15+)_
+
+A **Run supply-chain audit** button runs `hermes audit` (which checks installed dependencies against the [OSV.dev](https://osv.dev) advisory database) and shows the result inline on the Health view. Gated on `HermesCapabilities.hasHermesAudit`.
+
+### xAI retired-model warning _(v2.9.5+, Hermes v0.15+)_
+
+When your configured model is one of the xAI Grok IDs retired on May 15 (`grok-4-0709`, `grok-4-fast-*`, `grok-4-1-fast-*`, `grok-code-fast-1`, `grok-3`, `grok-imagine-image-pro`), Health surfaces a warning with a one-click **`hermes migrate xai`** action to rewrite the stored model to its successor (`grok-4.3` / `grok-imagine-image-quality`). Stored retired IDs still resolve at runtime via Scarf's alias map, so this is a cleanup nudge, not a hard failure. Gated on `HermesCapabilities.hasXAIModelRetirement`.
+
 ### Web Dashboard launcher (local only)
 
 Hermes ships a local web UI (`hermes dashboard`) on port 9119 for config / session management. The Health header shows its live state:
@@ -91,6 +99,7 @@ Restructured in 1.6 into a 10-tab layout exposing ~60 previously hidden config f
 | **Memory** | `memory_enabled`, `memory_char_limit`, `user_char_limit`, `memory_provider`. **Reset memory** _(v2.5+)_ — a toolbar button on Memory views (Mac + iOS) runs `hermes memory reset --yes` with a destructive-confirmation dialog. |
 | **Aux Models** | All 8 auxiliary model tasks (vision, web extract, compression, delegation, etc.). |
 | **Security** | Tirith sandbox, command allowlist, website blocklist, redaction. |
+| **Secrets** _(v2.9.5+, Hermes v0.15+)_ | **Bitwarden Secrets Manager** (`secrets.bitwarden.*`) — enable, `access_token_env` (default `BWS_ACCESS_TOKEN`), project_id, override_existing, server_url (US / EU / self-hosted), cache_ttl_seconds, auto_install. The bootstrap token itself lives in `~/.hermes/.env`, not in this form. Gated on `HermesCapabilities.hasBitwarden`. |
 | **Advanced** | Logging level / rotation, checkpoints, human-delay simulation, compression thresholds. |
 
 **Backup & Restore** lives at the bottom — wraps `hermes backup` (zips the current profile) and `hermes import` (unzips into the active profile). One-click via `context.runHermes`.
@@ -104,4 +113,4 @@ ScarfGo's Settings tab is **read view + Quick Edits** — see [ScarfGo](ScarfGo)
 - [Updating](Updating) — Sparkle, the appcast, and how the auto-update flow works.
 
 ---
-_Last updated: 2026-04-25 — Scarf v2.5.0 (human-readable cron schedules, hermes memory reset, ScarfGo Quick Edits cross-link)_
+_Last updated: 2026-05-28 — Scarf v2.9.5 (Health supply-chain audit button + xAI retired-model migrate action, Settings → Secrets / Bitwarden Secrets Manager tab)_
