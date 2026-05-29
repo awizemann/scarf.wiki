@@ -23,11 +23,11 @@ A gateway-restart banner appears after config changes that require a reload.
 
 MCP servers are stored in `config.yaml` under the `mcp_servers` key; the model is `HermesMCPServer`.
 
-### mTLS client certificates _(v2.9.5+, Hermes v0.15+)_
+### mTLS client certificates _(v2.10.0+, Hermes v0.15+)_
 
 HTTP and SSE MCP servers gain a mutual-TLS section in the server editor: a client certificate path (`client_cert`), a private-key path (`client_key`), and an SSL-verify control (`ssl_verify`) with an optional custom CA-bundle path. The verify toggle and the CA-bundle path are **independent** — turning verification off doesn't wipe a typed CA path. Gated on `HermesCapabilities.hasMCPClientCerts`.
 
-### MCP catalog browse _(v2.9.5+, Hermes v0.15+)_
+### MCP catalog browse _(v2.10.0+, Hermes v0.15+)_
 
 A read-only **Browse catalog** sheet renders `hermes mcp catalog` output (the Nous-curated MCP registry) so you can see what's available before adding a server. Browse-only — picking an entry doesn't auto-install. Gated on `HermesCapabilities.hasMCPCatalog`.
 
@@ -74,4 +74,4 @@ Enable / disable Hermes toolsets per platform.
 - [Hermes Paths](Hermes-Paths) — `~/.hermes/plugins/`, `config.yaml` `mcp_servers` key.
 
 ---
-_Last updated: 2026-05-28 — Scarf v2.9.5 (MCP mTLS client certs for HTTP + SSE servers + read-only `hermes mcp catalog` browse sheet)_
+_Last updated: 2026-05-28 — Scarf v2.10.0 (MCP mTLS client certs for HTTP + SSE servers + read-only `hermes mcp catalog` browse sheet)_

@@ -23,11 +23,11 @@ Connectivity dots next to each platform reflect the gateway's last reported stat
 
 The platform list is data-driven, so platforms Hermes added after 1.6 — Feishu, Microsoft Teams, Tencent Yuanbao, Google Chat, LINE Messaging API, SimpleX Chat, and now **ntfy** — auto-appear when the connected host advertises them.
 
-### ntfy _(v2.9.5+, Hermes v0.15+)_
+### ntfy _(v2.10.0+, Hermes v0.15+)_
 
 **ntfy** is the 23rd gateway platform — push notifications via a [ntfy.sh](https://ntfy.sh) topic URL, **no account required**. The setup form writes `platforms.ntfy.extra.{topic, server, publish_topic, token, markdown}` to `config.yaml`: a topic name (required), an optional self-hosted server URL (defaults to the public ntfy.sh), an optional separate publish-topic, an optional access token for protected topics, and a markdown toggle. Gated on `HermesCapabilities.hasNtfyPlatform`.
 
-### Per-platform behavior flags _(v2.9.5+, Hermes v0.15+)_
+### Per-platform behavior flags _(v2.10.0+, Hermes v0.15+)_
 
 v0.15 adds a handful of per-platform toggles surfaced in each platform's setup form:
 
@@ -63,4 +63,4 @@ Quick Commands live in `config.yaml` under the `quick_commands` key.
 - [Hermes Paths](Hermes-Paths) — where `.env`, `config.yaml`, and `personalities/` live.
 
 ---
-_Last updated: 2026-05-28 — Scarf v2.9.5 (ntfy as 23rd gateway platform + per-platform behavior flags for Telegram / Discord / Signal)_
+_Last updated: 2026-05-28 — Scarf v2.10.0 (ntfy as 23rd gateway platform + per-platform behavior flags for Telegram / Discord / Signal)_

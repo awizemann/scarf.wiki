@@ -49,7 +49,7 @@ Hermes v0.12 advertises `prompt_capabilities.image = true` on ACP and accepts im
 
 Hermes routes the prompt to a vision-capable model automatically — no extra Scarf-side work to pick the right aux model. The wire shape is `[{"type":"text","text":...}, {"type":"image","data":"<base64>","mimeType":"image/jpeg"}]` matching `acp.schema.ImageContentBlock`.
 
-## Per-session edit-approval modes _(v2.9.5+, Hermes v0.15+)_
+## Per-session edit-approval modes _(v2.10.0+, Hermes v0.15+)_
 
 A chat-header chip switches a **live** session between three edit-approval modes via ACP `session/set_mode`:
 
@@ -59,7 +59,7 @@ A chat-header chip switches a **live** session between three edit-approval modes
 
 This is **distinct from the global `approvals.mode` / YOLO surface** (Settings → Security and the YOLO warning chip): it scopes only to the current session and doesn't touch `config.yaml`. Sensitive paths (credentials, keys, `~/.hermes/` internals) prompt regardless of mode. Capability-gated on `HermesCapabilities.hasSessionEditAutoApproval` — pre-v0.15 hosts hide the chip and keep the global approval behavior unchanged.
 
-## Chat-scoped Kanban chip _(v2.9.5+, Hermes v0.15+)_
+## Chat-scoped Kanban chip _(v2.10.0+, Hermes v0.15+)_
 
 The chat header surfaces a Kanban chip that opens a board filtered to **just the tasks this session created**. v0.15 stamps every Kanban task with the originating ACP `session_id`, so the board it opens uses a precise `--session` filter rather than the old tenant + time-window approximation — session tasks the agent created without tagging the project tenant are no longer dropped. A **"This chat ⇄ All tasks"** scope toggle widens the view to the whole board (the pill renders even for global chats with no project tenant, so a session-scoped board isn't locked to the session filter). Capability-gated on `HermesCapabilities.hasKanbanSessionFilter`; pre-v0.15 hosts fall back to the v2.7.5 tenant-scoped board. See [Sidebar and Navigation](Sidebar-and-Navigation) for the full board surface.
 
