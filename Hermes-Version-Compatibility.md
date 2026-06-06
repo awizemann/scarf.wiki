@@ -71,4 +71,4 @@ If a new Hermes release breaks something in Scarf, please file an issue includin
 - The relevant log snippet from `~/.hermes/logs/errors.log` (filter sensitive content first).
 
 ---
-_Last updated: 2026-05-28 — Scarf v2.10.0 + Hermes v0.15.0_
+_Last updated: 2026-06-06 — Scarf v2.10.2 + Hermes v0.15.2 (Scarf's verified-compatibility range extended to v0.15.2, the latest patch on the v0.15 Velocity Release line; all 14 v0.15 capability flags stay active across v0.15.0 / v0.15.1 / v0.15.2)_
