@@ -42,7 +42,7 @@ The release script enforces the constraint:
 
 - **Preflight.** Before any state mutation (version bump, build, archive), `release.sh` reads `SUPublicEDKey` from `Info.plist` and compares it to the public key stored in the Keychain item's comment field (Sparkle's `generate_keys` writes the pubkey there automatically). Mismatch → `die` with a pointer to the import runbook.
 - **Postflight.** After `sign_update` produces the signature, the script base64-decodes it and asserts it's exactly 64 bytes (Ed25519 size). Catches malformed-but-non-empty output.
-- **Recovery runbook.** The exact `security add-generic-password` import command, the canonical public-key fingerprint to verify against, and the incident history live in `.memory/ops/Sparkle Key Recovery.md` in the main repo. Operators setting up a new release machine read that note first.
+- **Recovery runbook.** The exact `security add-generic-password` import command, the canonical public-key fingerprint to verify against, and the incident history live in `.memory/ops/Sparkle Key Recovery.md`. Operators setting up a new release machine read that note first.
 
 ## Where things live
 

@@ -47,7 +47,4 @@ Include the version of Scarf installed (About → version), the version offered 
 
 ## How this is prevented going forward
 
-[`scripts/release.sh`](https://github.com/awizemann/scarf/blob/main/scripts/release.sh) now refuses to run on a machine whose Sparkle Keychain item doesn't match the embedded `SUPublicEDKey`, and asserts the produced signature decodes to the correct Ed25519 length before pushing the appcast. The operator-side runbook for setting up the key on a fresh release machine lives in [Release Process](Release-Process).
-
----
-_Last updated: 2026-06-06 — Scarf v2.10.2 (post-incident)_
+[`scripts/release.sh`](https://github.com/awizemann/scarf/blob/main/scripts/release.sh) now refuses to run on a machine whose Sparkle Keychain item doesn't match the embedded `SUPublicEDKey`, and asserts the produced signature decodes to the correct Ed25519 length before pushing the appcast. The operator-side runbook for setting up the key on a fresh release machine lives in [`Release-Process`](Release-Process).
