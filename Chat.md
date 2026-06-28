@@ -1,9 +1,3 @@
----
-title: Chat
-type: note
-permalink: scarf-wiki/chat
----
-
 # Chat
 
 Two modes share the same sidebar item: **Rich Chat** (real-time ACP streaming with iMessage-style bubbles) and **Terminal** (the `hermes chat` CLI rendered with full ANSI color in an embedded terminal). Switch between them in the chat toolbar.

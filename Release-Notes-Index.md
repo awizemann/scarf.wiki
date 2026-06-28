@@ -1,9 +1,3 @@
----
-title: Release-Notes-Index
-type: note
-permalink: scarf-wiki/release-notes-index
----
-
 # Release Notes Index
 
 Every Scarf release in chronological order. The notes themselves live in `releases/v<version>/RELEASE_NOTES.md` in the main repo, attached to each GitHub Release as the release body.

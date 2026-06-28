@@ -1,9 +1,3 @@
----
-title: _Sidebar
-type: note
-permalink: scarf-wiki/sidebar
----
-
 **Getting Started**
 - [Home](Home)
 - [Installation](Installation)

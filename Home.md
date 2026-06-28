@@ -1,9 +1,3 @@
----
-title: Home
-type: note
-permalink: scarf-wiki/home
----
-
 # Scarf
 
 A native macOS companion app for the [Hermes AI agent](https://github.com/hermes-ai/hermes-agent). Full visibility into what Hermes is doing, when, and what it creates — across one local install or many remote ones.

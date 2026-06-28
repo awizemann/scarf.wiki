@@ -1,9 +1,3 @@
----
-title: Mini-Apps
-type: note
-permalink: scarf-wiki/mini-apps
----
-
 # Mini-Apps
 
 _Sandboxed web panels that live inside a project and can drive its agent._ (Scarf v2.15+, Mac)

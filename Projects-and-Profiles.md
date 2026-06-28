@@ -1,9 +1,3 @@
----
-title: Projects-and-Profiles
-type: note
-permalink: scarf-wiki/projects-and-profiles
----
-
 # Projects & Profiles
 
 Two distinct concepts in adjacent sidebar items. **Projects** are agent-generated dashboards for any directory. **Profiles** are isolated Hermes installations.

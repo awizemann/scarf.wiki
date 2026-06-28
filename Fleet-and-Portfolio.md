@@ -1,9 +1,3 @@
----
-title: Fleet-and-Portfolio
-type: note
-permalink: scarf-wiki/fleet-and-portfolio
----
-
 # Fleet & Portfolio
 
 _The same project, understood across every machine you run it on._ (Scarf v2.15+, Mac)
