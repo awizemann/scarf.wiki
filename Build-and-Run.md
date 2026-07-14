@@ -74,7 +74,6 @@ scarf/                       repo root
   tools/                     build-catalog.py + tests
   scripts/
     release.sh               Mac release pipeline (archive + notarize + appcast + tag)
-    wiki.sh                  GitHub wiki helper
     catalog.sh               .scarftemplate catalog publishing
   scarf/                     Xcode project root
     scarf.xcodeproj          Two targets: scarf, scarf mobile
